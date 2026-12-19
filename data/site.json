@@ -1,0 +1,164 @@
+{
+ "name": "Greatness IT Complex",
+ "tagline": "Technology that empowers greatness",
+ "announcement": "Wholesale & retail · Laptops, phones & accessories · Repairs & upgrades at Ablekuma-Anyaa Market",
+ "heroTitle": "Laptops, phones and the know-how to keep them running.",
+ "heroText": "New and quality-checked laptops, phones and accessories at shop prices, plus a repair bench for screens, batteries, upgrades and software, all at Ablekuma-Anyaa Market.",
+ "phones": [
+  "054 730 8636",
+  "027 342 9095"
+ ],
+ "whatsapp": "233547308636",
+ "address": "Ablekuma-Anyaa Market, Accra",
+ "mapsQuery": "Ablekuma Anyaa Market",
+ "social": {
+  "tiktok": "https://www.tiktok.com/@greatness_it_complex",
+  "instagram": "https://www.instagram.com/greatness_it_complex",
+  "facebook": "https://www.facebook.com/search/top?q=Greatness_It_Complex"
+ },
+ "brands": [
+  "Apple",
+  "HP",
+  "Dell",
+  "Lenovo",
+  "Samsung",
+  "Tecno",
+  "Infinix",
+  "Asus",
+  "Acer",
+  "Microsoft",
+  "Itel",
+  "Xiaomi",
+  "Oraimo",
+  "Anker",
+  "JBL",
+  "Sony",
+  "Logitech",
+  "SanDisk",
+  "Kingston",
+  "Toshiba"
+ ],
+ "categories": [
+  {
+   "name": "Smartphones",
+   "group": "Phones & tablets",
+   "art": "phoneback"
+  },
+  {
+   "name": "Tablets",
+   "group": "Phones & tablets",
+   "art": "tablet"
+  },
+  {
+   "name": "Cases & covers",
+   "group": "Phones & tablets",
+   "art": "phone"
+  },
+  {
+   "name": "Chargers & cables",
+   "group": "Phones & tablets",
+   "art": "charger"
+  },
+  {
+   "name": "Power banks",
+   "group": "Phones & tablets",
+   "art": "power"
+  },
+  {
+   "name": "Laptops",
+   "group": "Computers",
+   "art": "laptop"
+  },
+  {
+   "name": "Gaming laptops",
+   "group": "Computers",
+   "art": "laptop"
+  },
+  {
+   "name": "Storage & SSDs",
+   "group": "Computers",
+   "art": "ssd"
+  },
+  {
+   "name": "Keyboards & mice",
+   "group": "Computers",
+   "art": "keyboard"
+  },
+  {
+   "name": "Printers",
+   "group": "Computers",
+   "art": "printer"
+  },
+  {
+   "name": "Routers",
+   "group": "Computers",
+   "art": "router"
+  },
+  {
+   "name": "Earbuds",
+   "group": "Audio, gaming & more",
+   "art": "buds"
+  },
+  {
+   "name": "Headphones",
+   "group": "Audio, gaming & more",
+   "art": "headphones"
+  },
+  {
+   "name": "Speakers",
+   "group": "Audio, gaming & more",
+   "art": "speaker"
+  },
+  {
+   "name": "Smart watches",
+   "group": "Audio, gaming & more",
+   "art": "watch"
+  },
+  {
+   "name": "Consoles",
+   "group": "Audio, gaming & more",
+   "art": "console"
+  },
+  {
+   "name": "Controllers",
+   "group": "Audio, gaming & more",
+   "art": "controller"
+  },
+  {
+   "name": "Televisions",
+   "group": "Audio, gaming & more",
+   "art": "tv"
+  },
+  {
+   "name": "Cameras",
+   "group": "Audio, gaming & more",
+   "art": "camera"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do you sell wholesale?",
+   "a": "Yes. We sell single units and bulk orders. Send us the model and quantity and we will send a wholesale price."
+  },
+  {
+   "q": "Do the laptops come with a warranty?",
+   "a": "Ask about the warranty on each device when you buy. We test every device before it leaves the shop."
+  },
+  {
+   "q": "How long does a repair take?",
+   "a": "Most screen, battery and upgrade jobs are done the same day. Board repairs can take longer; we will tell you before we start."
+  },
+  {
+   "q": "Do you deliver?",
+   "a": "Contact us on WhatsApp with your location and we will arrange delivery or pickup."
+  },
+  {
+   "q": "How can I pay?",
+   "a": "Cash or mobile money at the shop. Confirm the payment details with us on WhatsApp before you pay."
+  },
+  {
+   "q": "Can you install Windows and Office?",
+   "a": "Yes, along with drivers, antivirus and data backup."
+  }
+ ]
+}
