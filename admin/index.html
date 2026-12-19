@@ -41,6 +41,7 @@ input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--blue
 .help ol{padding-left:20px;margin:0 0 12px}
 .help li{margin-bottom:6px}
 .err{color:var(--red);font-weight:700;min-height:1.5em}
+.lnk2{background:none;border:0;color:var(--blue);font-weight:700;font-size:14px;min-height:44px;padding:0;text-align:left;text-decoration:underline}
 /* app */
 header{background:var(--deep);color:#fff;position:sticky;top:0;z-index:5}
 header .wrap{display:flex;align-items:center;gap:14px;min-height:64px;flex-wrap:wrap}
@@ -101,9 +102,20 @@ video{width:100%;max-height:260px;border-radius:12px;background:#000}
 
 <!-- SIGN IN -->
 <section class="login" id="login">
-  <form class="box" id="loginForm">
+  <form class="box" id="pwForm">
     <h1>Shop admin</h1>
-    <p class="muted" style="margin:0">Sign in with the GitHub access key for your shop's repository. Product data, photos and videos are saved there, and the website updates about a minute after each save.</p>
+    <p class="muted" style="margin:0">Sign in to update products, photos, videos and shop details.</p>
+    <label>Username<input id="uName" required autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+    <label>Password<input id="uPass" type="password" required autocomplete="current-password"></label>
+    <label class="chk"><input type="checkbox" id="uRemember" checked> Keep me signed in on this device</label>
+    <div class="err" id="uErr" role="alert"></div>
+    <button class="btn" type="submit" id="uBtn">Sign in</button>
+    <p class="muted" style="margin:0;font-size:14px">Forgot your password? Ask the person who set up this website to reset it.</p>
+    <button type="button" class="lnk2" id="toKey">Developer sign-in with a GitHub access key</button>
+  </form>
+  <form class="box" id="loginForm" hidden>
+    <h1>Developer sign-in</h1>
+    <p class="muted" style="margin:0">Sign in with the GitHub access key for the shop's repository, then create usernames and passwords for the shop staff under <b>Users</b>.</p>
     <div class="row">
       <label>GitHub username or organisation<input id="lOwner" required autocomplete="username" spellcheck="false"></label>
       <label>Repository name<input id="lRepo" required spellcheck="false"></label>
@@ -122,6 +134,7 @@ video{width:100%;max-height:260px;border-radius:12px;background:#000}
         <li>Generate the token, copy it, and paste it above. Only use it on your own phone or computer.</li>
       </ol>
     </details>
+    <button type="button" class="lnk2" id="toPw">Back to username and password</button>
   </form>
 </section>
 
@@ -129,9 +142,9 @@ video{width:100%;max-height:260px;border-radius:12px;background:#000}
 <div id="app" hidden>
 <header><div class="wrap">
   <h1>Shop admin <span id="hName"></span></h1>
-  <nav><button data-tab="products" aria-current="true">Products</button><button data-tab="blog">Blog</button><button data-tab="info">Shop info</button></nav>
+  <nav><button data-tab="products" aria-current="true">Products</button><button data-tab="blog">Blog</button><button data-tab="info">Shop info</button><button data-tab="users">Users</button></nav>
   <a href="../" target="_blank" rel="noopener">View site</a>
-  <button class="lnk" id="signOut">Sign out</button>
+  <span id="who" style="font-size:14px;color:#cfd8ff"></span><button class="lnk" id="signOut">Sign out</button>
 </div></header>
 
 <main class="wrap">
@@ -147,6 +160,21 @@ video{width:100%;max-height:260px;border-radius:12px;background:#000}
   <section id="t-blog" hidden>
     <div class="bar"><h2>Blog</h2><button class="btn or" id="addPost">+ New article</button></div>
     <div class="list" id="blist"></div>
+  </section>
+
+  <!-- users -->
+  <section id="t-users" hidden>
+    <div class="bar"><h2>Users</h2></div>
+    <div class="panel" id="myPw" hidden><h3>Change my password</h3>
+      <div class="row"><label>New password<input id="mPass" type="password" autocomplete="new-password"></label><label>Type it again<input id="mPass2" type="password" autocomplete="new-password"></label></div>
+      <div><button class="btn" id="mSave">Change password</button></div>
+    </div>
+    <div class="panel"><h3>People who can sign in</h3><div class="list" id="ulist"></div></div>
+    <div class="panel"><h3 id="uFormT">Add a user</h3>
+      <p class="muted" style="margin:0">Use at least 10 characters. Three or four random words, like <i>mango radio blue ladder</i>, are easy to remember and hard to guess. The password is never stored; it locks a copy of the shop's GitHub key.</p>
+      <div class="row"><label>Username<input id="nName" autocomplete="off" autocapitalize="none" spellcheck="false"></label><label>Password<input id="nPass" type="password" autocomplete="new-password"></label><label>Type it again<input id="nPass2" type="password" autocomplete="new-password"></label></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="nSave">Add user</button><button class="btn sec" id="nCancel" hidden>Cancel</button></div>
+    </div>
   </section>
 
   <!-- shop info -->
@@ -297,6 +325,7 @@ async function loadAll(){
   $('#pcat').innerHTML='<option value="">All categories</option>'+(SITE.categories||[]).map(c=>`<option>${esc(c.name)}</option>`).join('');
   $('#brandList').innerHTML=(SITE.brands||[]).map(b=>`<option value="${esc(b)}">`).join('');
   drawProducts();drawPosts();fillInfo();
+  await loadUsers();
   status('Ready');
 }
 
@@ -309,17 +338,20 @@ async function signIn(c){
   C=c;$('#lBtn').disabled=true;$('#lErr').textContent='';
   try{
     const r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}`,{headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'}});
-    if(r.status==401)throw new Error('The access key is wrong or has expired.');
+    if(r.status==401)throw new Error(c.user?'The shop\'s GitHub key has expired or was removed. Ask the person who set up this website to renew it.':'The access key is wrong or has expired.');
     if(r.status==404)throw new Error('Repository not found, or the key cannot see it. Check the names, and that the key includes this repository.');
     if(!r.ok)throw new Error('GitHub answered '+r.status+'. Try again.');
     const info=await r.json();
     if(info.permissions&&!info.permissions.push)throw new Error('This key can read but not save. Set Contents to Read and write.');
     C.private=!!info.private; // private repos: preview media from the live site, as raw links need sign-in
     $('#login').hidden=true;$('#app').hidden=false;
+    $('#who').textContent=c.user?'Signed in as '+c.user:'Developer';
+    $('#myPw').hidden=!c.user;
     await loadAll();
   }catch(e){
-    $('#login').hidden=false;$('#app').hidden=true;$('#lErr').textContent=e.message;
-  }finally{$('#lBtn').disabled=false}
+    $('#login').hidden=false;$('#app').hidden=true;$(c.user?'#uErr':'#lErr').textContent=e.message;
+    if(!c.user)showForm('key');
+  }finally{$('#lBtn').disabled=false;$('#uBtn').disabled=false}
 }
 $('#loginForm').addEventListener('submit',e=>{
   e.preventDefault();
@@ -328,11 +360,111 @@ $('#loginForm').addEventListener('submit',e=>{
   signIn(c);
 });
 $('#signOut').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()});
+const showForm=m=>{$('#pwForm').hidden=m!='pw';$('#loginForm').hidden=m!='key'};
+$('#toKey').addEventListener('click',()=>{showForm('key');$('#lToken').focus()});
+$('#toPw').addEventListener('click',()=>{showForm('pw');$('#uName').focus()});
+
+/* ---------- usernames and passwords ----------
+   admin/users.json holds, for each user, the shop's GitHub key encrypted with
+   AES-GCM under a key derived from their password (PBKDF2-SHA256). The password
+   itself is never stored or sent anywhere. */
+const ITER=600000,USERS='admin/users.json';
+const te=new TextEncoder();
+const bytesFromB64=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
+const norm=u=>String(u||'').trim().toLowerCase();
+async function pwKey(pw,salt,iter){
+  if(!crypto.subtle)throw new Error('Open the admin page with https:// to use passwords.');
+  const base=await crypto.subtle.importKey('raw',te.encode(pw),'PBKDF2',false,['deriveKey']);
+  return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:iter,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);
+}
+async function seal(user,pw,c){
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));
+  const key=await pwKey(pw,salt,ITER);
+  const payload={owner:c.owner,repo:c.repo,branch:c.branch,token:c.token};
+  const ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:te.encode(norm(user))},key,te.encode(JSON.stringify(payload))));
+  return {username:norm(user),iter:ITER,salt:b64FromBytes(salt),iv:b64FromBytes(iv),data:b64FromBytes(ct),created:today()};
+}
+async function unseal(u,pw){
+  const key=await pwKey(pw,bytesFromB64(u.salt),u.iter||ITER);
+  const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytesFromB64(u.iv),additionalData:te.encode(u.username)},key,bytesFromB64(u.data));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function publicUsers(){
+  // newest copy straight from GitHub if we know the repo, else the copy the site serves
+  const m=location.hostname.match(/^([^.]+)\.github\.io$/i),seg=location.pathname.split('/').filter(Boolean);
+  const tries=[];
+  if(m)tries.push(`https://raw.githubusercontent.com/${m[1]}/${seg[0]&&seg[0]!='admin'?seg[0]:m[1]+'.github.io'}/main/${USERS}?t=${Date.now()}`);
+  tries.push('users.json?t='+Date.now());
+  for(const u of tries){try{const r=await fetch(u,{cache:'no-store'});if(r.ok)return (await r.json()).users||[]}catch(e){}}
+  return [];
+}
+$('#pwForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=norm($('#uName').value),pw=$('#uPass').value;
+  $('#uBtn').disabled=true;$('#uErr').textContent='';
+  try{
+    const users=await publicUsers();
+    const u=users.find(x=>x.username==name);
+    if(!users.length)throw new Error('No users have been set up yet. Use developer sign-in first.');
+    let c=null;
+    if(u){try{c=await unseal(u,pw)}catch(err){}}
+    if(!c){await new Promise(r=>setTimeout(r,600));throw new Error('Wrong username or password.')}
+    c.user=name;
+    try{if($('#uRemember').checked)localStorage.setItem(KEY,JSON.stringify(c));else localStorage.removeItem(KEY)}catch(err){}
+    $('#uPass').value='';
+    await signIn(c);
+  }catch(err){$('#uErr').textContent=err.message;$('#uBtn').disabled=false}
+});
+
+/* users tab */
+let USERLIST=[],resetFor=null;
+async function loadUsers(){
+  try{USERLIST=(await readJSON(USERS)).data.users||[]}catch(e){if(e.status==404)USERLIST=[];else throw e}
+  drawUsers();
+}
+function drawUsers(){
+  $('#ulist').innerHTML=USERLIST.map(u=>`<div class="item" style="grid-template-columns:minmax(0,1fr) auto"><div><b>${esc(u.username)}${C.user==u.username?'<span class="pill">You</span>':''}</b><span class="meta">Added ${esc(u.created||'')}</span></div><div class="act"><button class="btn sec sm" data-reset="${esc(u.username)}">Set new password</button><button class="btn del sm" data-urm="${esc(u.username)}">Remove</button></div></div>`).join('')||'<div class="empty">No users yet. Add one below so the shop can sign in with a username and password.</div>';
+}
+function checkPw(name,a,b){
+  if(!/^[a-z0-9._-]{3,30}$/.test(name))return 'Usernames are 3 to 30 letters, numbers, dots, dashes or underscores.';
+  if(a.length<10)return 'Use a password of at least 10 characters.';
+  if(a!=b)return 'The two passwords do not match.';
+  if(a.toLowerCase().includes(name))return 'Do not put the username in the password.';
+  return '';
+}
+async function saveUser(name,pw){
+  const entry=await seal(name,pw,C);
+  const d=await updateJSON(USERS,d=>{d=d||{};d.users=(d.users||[]).filter(x=>x.username!=name);d.users.push(entry);return d},`Set password for ${name}`);
+  USERLIST=d.users;drawUsers();
+}
+$('#nSave').addEventListener('click',async()=>{
+  const name=resetFor||norm($('#nName').value),a=$('#nPass').value,b=$('#nPass2').value;
+  const bad=checkPw(name,a,b);if(bad)return status(bad,true);
+  if(!resetFor&&USERLIST.some(u=>u.username==name))return status('That username already exists. Use “Set new password” instead.',true);
+  $('#nSave').disabled=true;
+  try{status('Saving…',false,true);await saveUser(name,a);status(resetFor?`New password set for ${name}.`:`${name} can now sign in. It works on the website in about a minute.`);
+    $('#nName').value=$('#nPass').value=$('#nPass2').value='';endReset()}
+  catch(err){status(err.message,true)}finally{$('#nSave').disabled=false}
+});
+function endReset(){resetFor=null;$('#uFormT').textContent='Add a user';$('#nName').disabled=false;$('#nSave').textContent='Add user';$('#nCancel').hidden=true}
+$('#nCancel').addEventListener('click',()=>{$('#nName').value='';endReset()});
+$('#ulist').addEventListener('click',async e=>{
+  const r=e.target.closest('[data-reset]');
+  if(r){resetFor=r.dataset.reset;$('#uFormT').textContent='New password for '+resetFor;$('#nName').value=resetFor;$('#nName').disabled=true;$('#nSave').textContent='Set password';$('#nCancel').hidden=false;$('#nPass').focus()}
+  const x=e.target.closest('[data-urm]');
+  if(x){const name=x.dataset.urm;if(!confirm(name==C.user?'Remove your own account? You will need someone else to sign in again.':`Remove ${name}? They will no longer be able to sign in.`))return;
+    try{status('Removing…',false,true);const d=await updateJSON(USERS,d=>{d.users=(d.users||[]).filter(u=>u.username!=name);return d},`Remove user ${name}`);USERLIST=d.users;drawUsers();status(`${name} removed.`)}catch(err){status(err.message,true)}}
+});
+$('#mSave').addEventListener('click',async()=>{
+  const a=$('#mPass').value,b=$('#mPass2').value,bad=checkPw(C.user,a,b);if(bad)return status(bad,true);
+  $('#mSave').disabled=true;
+  try{status('Saving…',false,true);await saveUser(C.user,a);$('#mPass').value=$('#mPass2').value='';status('Password changed. Use the new one next time you sign in.')}catch(err){status(err.message,true)}finally{$('#mSave').disabled=false}
+});
 
 /* ---------- tabs ---------- */
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
   document.querySelectorAll('[data-tab]').forEach(x=>x.toggleAttribute('aria-current',x==b));
-  ['products','blog','info'].forEach(t=>$('#t-'+t).hidden=t!=b.dataset.tab);
+  ['products','blog','info','users'].forEach(t=>$('#t-'+t).hidden=t!=b.dataset.tab);
 }));
 
 /* ---------- products list ---------- */
@@ -528,7 +660,8 @@ $('#saveInfo').addEventListener('click',async()=>{
 /* ---------- start ---------- */
 guess();
 let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}
-if(saved&&saved.token){$('#lOwner').value=saved.owner;$('#lRepo').value=saved.repo;$('#lBranch').value=saved.branch;signIn(saved)}
+if(saved&&saved.token){if(!saved.user){$('#lOwner').value=saved.owner;$('#lRepo').value=saved.repo;$('#lBranch').value=saved.branch}signIn(saved)}
+else publicUsers().then(u=>{if(!u.length&&$('#app').hidden)showForm('key')});
 }
 </script>
 </body>

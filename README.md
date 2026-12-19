@@ -9,6 +9,7 @@ The shop's website and its admin page. Everything lives in this GitHub repositor
 | Products | `data/products.json` |
 | Blog articles | `data/posts.json` |
 | Shop details, brands, categories, FAQ | `data/site.json` |
+| Admin usernames (passwords are not stored) | `admin/users.json` |
 | Uploaded photos and videos | `media/products/`, `media/videos/`, `media/blog/` |
 
 ## One-time setup
@@ -19,7 +20,19 @@ The shop's website and its admin page. Everything lives in this GitHub repositor
    - under **Repository access**, choose **Only select repositories** and pick this repository;
    - under **Repository permissions**, set **Contents** to **Read and write**;
    - generate it and copy the key.
-3. **Sign in to the admin page** at `https://<your-username>.github.io/<repository-name>/admin/`. Your username and the repository name are filled in for you. Paste the key and sign in.
+3. **Sign in as the developer** at `https://<your-username>.github.io/<repository-name>/admin/`: click *Developer sign-in with a GitHub access key*, paste the key and sign in.
+4. **Create the shop's login.** Open the **Users** tab and add a username and password for each person at the shop. From then on they sign in with just their username and password, and never see the key.
+
+### How the username and password sign-in works
+
+`admin/users.json` holds, for each user, a copy of the GitHub key locked (AES-GCM) with a key made from their password (PBKDF2-SHA256, 600,000 rounds). The password itself is never stored or sent anywhere. Because the repository is public, anyone could download that file and try to guess passwords offline, so:
+
+- use passwords of at least 10 characters (the admin page enforces this); three or four random words work well;
+- if you think a password has leaked, remove that user, delete the GitHub key, make a new one, sign in with it, and set the passwords again.
+
+**When the GitHub key expires**, staff see "The shop's GitHub key has expired". Make a new key, use developer sign-in with it, and click *Set new password* for each user (you choose the password and tell them).
+
+A sign-in server (for example a free Cloudflare Worker that holds the key) would remove the offline-guessing risk; it is a possible upgrade.
 
 ## Using the admin page
 
