@@ -1,0 +1,28 @@
+{
+  "items": [
+    {
+      "visible": true,
+      "title": "Wholesale and retail",
+      "description": "Buy one item or place a larger order.",
+      "icon": "package"
+    },
+    {
+      "visible": true,
+      "title": "Sales and repairs together",
+      "description": "The shop that sells devices also repairs them.",
+      "icon": "wrench"
+    },
+    {
+      "visible": true,
+      "title": "Upgrades",
+      "description": "Ask what can be improved before you replace a laptop.",
+      "icon": "cpu"
+    },
+    {
+      "visible": true,
+      "title": "Software installation",
+      "description": "Have the programs you need installed.",
+      "icon": "download"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "MacBook",
+  "slug": "macbook",
+  "category": "laptops",
+  "productType": "Apple",
+  "shortDescription": "Apple laptop for work and study.",
+  "description": "Apple’s laptop, for work, study and creative projects.\n\nModels change, so send us a message for the exact specifications, price and availability.\n\n**Tell us when you ask:**\n\n- MacBook Air or MacBook Pro\n- The storage and memory you need\n- Your budget",
+  "image": "/media/products/macbook.webp",
+  "imageAlt": "Silver MacBook showing the macOS desktop",
+  "gallery": [],
+  "specifications": [],
+  "packaging": [],
+  "price": null,
+  "availability": "ask",
+  "label": "",
+  "featured": true,
+  "visible": true,
+  "seoTitle": "",
+  "seoDescription": ""
+}

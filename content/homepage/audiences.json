@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "visible": true,
+      "title": "Buying for yourself",
+      "description": "Pick up a single laptop, phone or accessory. Message us first to check what is in the shop.",
+      "linkLabel": "Browse products",
+      "href": "/products",
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "visible": true,
+      "title": "Buying to resell or equip a team",
+      "description": "Send us the items and quantities you want and we will reply with a wholesale quotation.",
+      "linkLabel": "Request a quote",
+      "href": "/quote",
+      "image": "",
+      "imageAlt": ""
+    }
+  ]
+}

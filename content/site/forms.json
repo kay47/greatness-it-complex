@@ -1,0 +1,10 @@
+{
+  "quoteEndpoint": "",
+  "newsletterEndpoint": "",
+  "customerTypes": [
+    "Individual",
+    "Business",
+    "School or organisation",
+    "Reseller"
+  ]
+}

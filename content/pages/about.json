@@ -1,0 +1,41 @@
+{
+  "title": "About Greatness IT Complex",
+  "intro": "We sell laptops, phones and accessories, and we repair, upgrade and set up the devices people already own.",
+  "image": "/media/general/about.webp",
+  "imageAlt": "Laptops, phones, earbuds and smartwatches",
+  "backgroundHeading": "What we do",
+  "background": "Greatness IT Complex is a technology shop at Ablekuma-Anyaa Market. Customers come to us to buy, and they come to us when something stops working.\n\nWe sell both wholesale and retail, so you can buy one phone for yourself or ask for a price on a larger order.",
+  "mission": "",
+  "vision": "",
+  "valuesHeading": "Our values",
+  "values": [],
+  "capabilitiesHeading": "What you can come to us for",
+  "capabilities": [
+    {
+      "title": "Laptops",
+      "description": "Everyday, business and gaming machines.",
+      "href": "/categories/laptops"
+    },
+    {
+      "title": "Phones and accessories",
+      "description": "Phones and the things that go with them.",
+      "href": "/categories/phones-and-accessories"
+    },
+    {
+      "title": "Repair and upgrades",
+      "description": "For laptops that are slow or not working.",
+      "href": "/services#repair-and-upgrades"
+    },
+    {
+      "title": "Software installation",
+      "description": "Programs installed and ready to use.",
+      "href": "/services#software-installation"
+    }
+  ],
+  "whyHeading": "Ask before you pay",
+  "why": "Message us about a device and we will tell you what is available and what it costs. If you would rather see it first, come to the shop.",
+  "ctaHeading": "Looking for something specific?",
+  "ctaText": "Send the model or describe what you need it to do.",
+  "seoTitle": "About us",
+  "seoDescription": "Greatness IT Complex sells laptops, phones and accessories at Ablekuma-Anyaa Market, and offers repairs, upgrades and software installation."
+}

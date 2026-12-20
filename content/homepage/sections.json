@@ -1,0 +1,84 @@
+{
+  "sections": [
+    {
+      "type": "categories",
+      "visible": true,
+      "heading": "Shop by category",
+      "text": "",
+      "linkLabel": "All categories",
+      "href": "/categories"
+    },
+    {
+      "type": "promos",
+      "visible": true,
+      "heading": "",
+      "text": "",
+      "linkLabel": "",
+      "href": ""
+    },
+    {
+      "type": "featured",
+      "visible": true,
+      "heading": "What we sell",
+      "text": "Ask for today’s price and availability on any of these.",
+      "linkLabel": "View all products",
+      "href": "/products"
+    },
+    {
+      "type": "features",
+      "visible": true,
+      "heading": "Why buy here",
+      "text": "",
+      "linkLabel": "",
+      "href": ""
+    },
+    {
+      "type": "services",
+      "visible": true,
+      "heading": "Keep the laptop you already have",
+      "text": "Not every problem needs a new machine. Tell us what is wrong and we will tell you what can be done.",
+      "linkLabel": "See all services",
+      "href": "/services"
+    },
+    {
+      "type": "audiences",
+      "visible": true,
+      "heading": "How are you buying?",
+      "text": "",
+      "linkLabel": "",
+      "href": ""
+    },
+    {
+      "type": "testimonials",
+      "visible": true,
+      "heading": "What customers say",
+      "text": "",
+      "linkLabel": "",
+      "href": ""
+    },
+    {
+      "type": "news",
+      "visible": true,
+      "heading": "News and advice",
+      "text": "",
+      "linkLabel": "Read all",
+      "href": "/news"
+    },
+    {
+      "type": "newsletter",
+      "visible": true,
+      "heading": "Follow us",
+      "text": "See what we post on our social pages.",
+      "linkLabel": "",
+      "href": ""
+    },
+    {
+      "type": "visit",
+      "visible": true,
+      "heading": "Visit the shop",
+      "text": "",
+      "linkLabel": "Get directions",
+      "href": ""
+    }
+  ]
+}

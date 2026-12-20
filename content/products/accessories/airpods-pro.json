@@ -1,0 +1,20 @@
+{
+  "name": "AirPods Pro",
+  "slug": "airpods-pro",
+  "category": "accessories",
+  "productType": "Audio",
+  "shortDescription": "Wireless earbuds with a charging case.",
+  "description": "Apple’s in-ear wireless earbuds, kept and charged in their case.\n\nModels change, so send us a message for the exact specifications, price and availability.",
+  "image": "/media/products/airpods-pro.webp",
+  "imageAlt": "White AirPods Pro in an open charging case",
+  "gallery": [],
+  "specifications": [],
+  "packaging": [],
+  "price": null,
+  "availability": "ask",
+  "label": "",
+  "featured": true,
+  "visible": true,
+  "seoTitle": "",
+  "seoDescription": ""
+}

@@ -1,0 +1,17 @@
+{
+  "products": {
+    "title": "All products",
+    "intro": "Search or filter, then ask us for today’s price.",
+    "seoDescription": "Browse laptops, phones and accessories from Greatness IT Complex."
+  },
+  "categories": {
+    "title": "Shop by category",
+    "intro": "Choose a category to see what we sell.",
+    "seoDescription": "Browse Greatness IT Complex product categories."
+  },
+  "news": {
+    "title": "News and advice",
+    "intro": "Help with buying, looking after and repairing your devices.",
+    "seoDescription": "Buying advice and news from Greatness IT Complex."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Gaming laptop",
+  "slug": "gaming-laptop",
+  "category": "laptops",
+  "productType": "Gaming",
+  "shortDescription": "Large screen and backlit keyboard.",
+  "description": "A full-size laptop for gaming and other heavy work, with a large screen and a backlit keyboard.\n\nModels change, so send us a message for the exact specifications, price and availability.\n\n**Tell us when you ask:**\n\n- The games or programs you want to run\n- Your budget",
+  "image": "/media/products/gaming-laptop.webp",
+  "imageAlt": "Black gaming laptop with a green backlit keyboard",
+  "gallery": [],
+  "specifications": [],
+  "packaging": [],
+  "price": null,
+  "availability": "ask",
+  "label": "",
+  "featured": true,
+  "visible": true,
+  "seoTitle": "",
+  "seoDescription": ""
+}

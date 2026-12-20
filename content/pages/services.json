@@ -1,0 +1,30 @@
+{
+  "title": "Repairs, upgrades and software",
+  "intro": "Bring in the laptop you have. We will look at what is wrong and talk you through what can be done.",
+  "image": "/media/services/repair.webp",
+  "imageAlt": "Technician repairing an open laptop with hand tools",
+  "processHeading": "How it works",
+  "process": [
+    {
+      "title": "Describe the problem",
+      "description": "Send a WhatsApp message with the laptop model and what it is doing."
+    },
+    {
+      "title": "Bring it to the shop",
+      "description": "Come to Ablekuma-Anyaa Market with the device and its charger."
+    },
+    {
+      "title": "Agree on the work",
+      "description": "Ask for the price before any work starts."
+    },
+    {
+      "title": "Collect it",
+      "description": "Test the device before you leave."
+    }
+  ],
+  "galleryHeading": "From the workbench",
+  "ctaHeading": "Is something not working?",
+  "ctaText": "Tell us the model and what is happening.",
+  "seoTitle": "Laptop repair, upgrades and software installation",
+  "seoDescription": "Laptop repair, upgrades and software installation at Ablekuma-Anyaa Market. Message Greatness IT Complex on WhatsApp to describe the problem."
+}

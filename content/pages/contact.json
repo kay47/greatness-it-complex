@@ -1,0 +1,25 @@
+{
+  "title": "Contact us",
+  "intro": "Call, send a WhatsApp message or come to the shop.",
+  "ctaHeading": "Need a price?",
+  "ctaText": "Tell us the product and quantity, and we will send a quotation.",
+  "faqHeading": "Before you message us",
+  "faqs": [
+    {
+      "question": "How do I get a price?",
+      "answer": "Use the quote form or send a WhatsApp message with the product and quantity. Prices depend on the model and what is in stock."
+    },
+    {
+      "question": "Can I buy in bulk?",
+      "answer": "Yes. We sell wholesale as well as retail. Include the quantity in your message so that we can quote for the full order."
+    },
+    {
+      "question": "What should I send for a repair?",
+      "answer": "The laptop’s make and model, what is going wrong, and when it started. A photo or short video of the problem helps."
+    }
+  ],
+  "seoTitle": "Contact us",
+  "seoDescription": "Call 0547308636 or 0273429095, message us on WhatsApp, or visit Greatness IT Complex at Ablekuma-Anyaa Market.",
+  "wholesaleHeading": "Buying more than one?",
+  "wholesaleText": "Send the items and quantities, and we will reply with a wholesale price."
+}

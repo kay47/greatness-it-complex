@@ -1,0 +1,30 @@
+{
+  "items": [
+    {
+      "visible": true,
+      "title": "Repair and upgrades",
+      "slug": "repair-and-upgrades",
+      "description": "For laptops that are slow, damaged or not starting. We also upgrade machines that still work but no longer keep up.",
+      "examples": [
+        "Tell us the make and model",
+        "Describe the fault and when it started",
+        "Ask whether an upgrade would help"
+      ],
+      "image": "/media/services/repair.webp",
+      "imageAlt": "Technician repairing an open laptop with hand tools"
+    },
+    {
+      "visible": true,
+      "title": "Software installation",
+      "slug": "software-installation",
+      "description": "Get a new or existing laptop ready to use, with the programs you need installed.",
+      "examples": [
+        "List the programs you need",
+        "Back up your files before you come",
+        "Bring any licence keys you own"
+      ],
+      "image": "/media/services/software.webp",
+      "imageAlt": "Laptop screen showing a Windows desktop"
+    }
+  ]
+}

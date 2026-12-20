@@ -1,0 +1,643 @@
+# Pages CMS configuration. Every save commits to GitHub, and the host rebuilds the site.
+# Docs: https://pagescms.org/docs
+
+media:
+  input: public/media
+  output: /media
+  categories: [image]
+  rename: safe
+  maxsize: 5MB
+
+settings:
+  content:
+    merge: true
+
+components:
+  visible:
+    label: Show on website
+    type: boolean
+    default: true
+  slug:
+    label: Web address name
+    description: The last part of the page address. Use small letters, numbers and hyphens. Changing it breaks old links to the page.
+    type: string
+    required: true
+    pattern:
+      regex: "^[a-z0-9]+(-[a-z0-9]+)*$"
+      message: Use small letters, numbers and hyphens only, such as gaming-laptop
+  image_alt:
+    label: Picture description
+    description: Say what the picture shows, for people who cannot see it.
+    type: string
+  seo_title:
+    label: Google title
+    description: Optional. The page title is used when this is empty.
+    type: string
+  seo_description:
+    label: Google description
+    description: One or two sentences shown in search results.
+    type: text
+    options: { maxlength: 170 }
+  link:
+    label: Link
+    description: A page on this site, such as /products, or a full https:// address.
+    type: string
+    pattern:
+      regex: "^(/|https://|#).*$"
+      message: Start with / for a page on this site, or https:// for another website
+  menu_links:
+    type: object
+    list:
+      collapsible: { collapsed: true, summary: "{label}" }
+    fields:
+      - { name: label, label: Text, type: string, required: true }
+      - { name: href, component: link, required: true }
+      - { name: visible, component: visible }
+
+content:
+  # ---------------------------------------------------------------- 1
+  - name: products
+    label: Products
+    type: collection
+    icon: Laptop
+    path: content/products
+    format: json
+    filename: "{fields.category}/{fields.slug}.json"
+    create: { label: Add a product }
+    view:
+      fields: [name, category, productType, price, featured, visible]
+      primary: name
+      sort: [name, category]
+      search: [name, productType, category]
+      default: { sort: name, order: asc }
+    fields:
+      - { name: name, label: Product name, type: string, required: true }
+      - { name: slug, component: slug }
+      - name: category
+        label: Category
+        type: reference
+        required: true
+        options: { collection: categories, value: "{fields.slug}", label: "{fields.name}", search: name }
+      - name: productType
+        label: Product type
+        description: Used in the Type filter, such as Gaming or Audio. Spell it the same way each time.
+        type: string
+      - name: shortDescription
+        label: Short description
+        description: One short sentence shown on the product card.
+        type: text
+        required: true
+        options: { maxlength: 140 }
+      - { name: description, label: Full description, type: rich-text }
+      - name: image
+        label: Main picture
+        description: A square picture, at least 1000 pixels wide, looks best.
+        type: image
+        options: { path: products }
+      - { name: imageAlt, component: image_alt }
+      - name: gallery
+        label: More pictures
+        type: image
+        options: { path: products, multiple: { max: 10 }, unique: true }
+      - name: specifications
+        label: Specifications
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{name}: {value}" }
+        fields:
+          - { name: name, label: Name, description: "Such as Memory", type: string, required: true }
+          - { name: value, label: Value, description: "Such as 16GB", type: string, required: true }
+      - name: packaging
+        label: Available packaging
+        description: Such as Single unit, or Box of 10.
+        type: string
+        list: true
+      - name: price
+        label: Price in Ghana cedis
+        description: Leave empty to show "Request a quote".
+        type: number
+        options: { min: 0 }
+      - name: availability
+        label: Availability
+        type: select
+        default: ask
+        options:
+          values:
+            - { value: ask, label: Ask us }
+            - { value: in-stock, label: In stock }
+            - { value: out-of-stock, label: Out of stock }
+            - { value: pre-order, label: Pre-order }
+      - name: label
+        label: Badge on the picture
+        description: Optional. One or two words, such as New or Offer.
+        type: string
+        options: { maxlength: 16 }
+      - { name: featured, label: Featured product, type: boolean, default: false }
+      - { name: visible, component: visible }
+      - { name: seoTitle, component: seo_title }
+      - { name: seoDescription, component: seo_description }
+
+  # ---------------------------------------------------------------- 2
+  - name: categories
+    label: Product categories
+    type: collection
+    icon: Folder01
+    path: content/categories
+    format: json
+    filename: "{fields.slug}.json"
+    create: { label: Add a category }
+    view:
+      fields: [name, order, visible]
+      primary: name
+      default: { sort: order, order: asc }
+    fields:
+      - { name: name, label: Category name, type: string, required: true }
+      - { name: slug, component: slug }
+      - { name: shortDescription, label: Short description, type: text, required: true, options: { maxlength: 120 } }
+      - { name: description, label: Full description, type: text }
+      - { name: image, label: Category picture, type: image, options: { path: categories } }
+      - { name: imageAlt, component: image_alt }
+      - { name: order, label: Display order, description: Lower numbers come first., type: number, default: 10, options: { min: 0 } }
+      - { name: visible, component: visible }
+
+  # ---------------------------------------------------------------- 3
+  - name: homepage
+    label: Homepage
+    type: group
+    items:
+      - name: home_announcement
+        label: Announcement bar
+        type: file
+        path: content/homepage/announcement.json
+        fields:
+          - { name: visible, component: visible }
+          - { name: text, label: Text, type: string, options: { maxlength: 90 } }
+          - { name: href, component: link }
+      - name: home_hero
+        label: Hero slides
+        type: file
+        path: content/homepage/hero.json
+        fields:
+          - name: slides
+            label: Slides
+            description: Drag to change the order.
+            type: object
+            list:
+              max: 6
+              collapsible: { collapsed: true, summary: "{index}. {headline}" }
+            fields:
+              - { name: visible, component: visible }
+              - { name: headline, label: Headline, type: string, required: true, options: { maxlength: 60 } }
+              - { name: description, label: Description, type: text, options: { maxlength: 160 } }
+              - { name: primaryLabel, label: Main button text, type: string }
+              - { name: primaryHref, component: link, label: Main button link }
+              - { name: secondaryLabel, label: Second button text, type: string }
+              - { name: secondaryHref, component: link, label: Second button link }
+              - { name: image, label: Picture, type: image, required: true, options: { path: homepage } }
+              - { name: mobileImage, label: Picture for phones, description: Optional. Used instead on small screens., type: image, options: { path: homepage } }
+              - { name: imageAlt, component: image_alt }
+              - name: layout
+                label: Picture style
+                type: select
+                default: circle
+                options:
+                  values:
+                    - { value: circle, label: Orange ring }
+                    - { value: cutout, label: Product picture on a plain background }
+                    - { value: background, label: Full background photo }
+              - name: theme
+                label: Background colour
+                type: select
+                default: navy
+                options:
+                  values:
+                    - { value: navy, label: Navy }
+                    - { value: light, label: Light }
+              - name: align
+                label: Text position
+                type: select
+                default: left
+                options:
+                  values:
+                    - { value: left, label: Left }
+                    - { value: center, label: Centre (full background photo only) }
+                    - { value: right, label: Right }
+              - name: overlay
+                label: Darkness over the photo
+                description: From 0 to 90. Only for a full background photo. Raise it if the text is hard to read.
+                type: number
+                default: 50
+                options: { min: 0, max: 90 }
+      - name: home_sections
+        label: Homepage sections
+        type: file
+        path: content/homepage/sections.json
+        fields:
+          - name: sections
+            label: Sections
+            description: Drag to change the order of the homepage. Turn a section off to hide it.
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{index}. {type}" }
+            fields:
+              - name: type
+                label: Section
+                type: select
+                required: true
+                options:
+                  values:
+                    - { value: categories, label: Product categories }
+                    - { value: promos, label: Promotional banners }
+                    - { value: featured, label: Featured products }
+                    - { value: features, label: Feature cards }
+                    - { value: services, label: Services }
+                    - { value: audiences, label: Who we serve }
+                    - { value: testimonials, label: Testimonials }
+                    - { value: news, label: News }
+                    - { value: newsletter, label: Newsletter or social pages }
+                    - { value: visit, label: Visit the shop }
+              - { name: visible, component: visible }
+              - { name: heading, label: Heading, type: string }
+              - { name: text, label: Text under the heading, type: text }
+              - { name: linkLabel, label: Button text, type: string }
+              - { name: href, component: link, label: Button link }
+      - name: home_featured
+        label: Featured products
+        type: file
+        path: content/homepage/featured.json
+        fields:
+          - name: products
+            label: Products to show
+            description: The first 8 are shown. Leave empty to show every product marked as featured.
+            type: reference
+            options: { collection: products, multiple: true, value: "{fields.slug}", label: "{fields.name}", search: name }
+      - name: home_promos
+        label: Promotional banners
+        type: file
+        path: content/homepage/promos.json
+        fields:
+          - name: items
+            label: Banners
+            description: The first banner is the large one.
+            type: object
+            list: &tile_list
+              collapsible: { collapsed: true, summary: "{index}. {title}" }
+            fields: &tile_fields
+              - { name: visible, component: visible }
+              - { name: title, label: Heading, type: string, required: true }
+              - { name: description, label: Description, type: text }
+              - { name: linkLabel, label: Button text, type: string }
+              - { name: href, component: link, required: true }
+              - { name: image, label: Picture, type: image, options: { path: homepage } }
+              - { name: imageAlt, component: image_alt }
+      - name: home_features
+        label: Feature cards
+        type: file
+        path: content/homepage/features.json
+        fields:
+          - name: items
+            label: Cards
+            type: object
+            list: *tile_list
+            fields:
+              - { name: visible, component: visible }
+              - { name: title, label: Heading, type: string, required: true }
+              - { name: description, label: Description, type: text }
+              - name: icon
+                label: Icon
+                type: select
+                default: check
+                options:
+                  values:
+                    - { value: check, label: Tick }
+                    - { value: package, label: Box }
+                    - { value: wrench, label: Spanner }
+                    - { value: cpu, label: Computer chip }
+                    - { value: download, label: Download }
+                    - { value: shield, label: Shield }
+                    - { value: truck, label: Truck }
+                    - { value: headset, label: Headset }
+                    - { value: clock, label: Clock }
+                    - { value: chat, label: Chat }
+      - name: home_audiences
+        label: Who we serve
+        type: file
+        path: content/homepage/audiences.json
+        fields:
+          - name: items
+            label: Customer groups
+            description: Also shown on the About page.
+            type: object
+            list: *tile_list
+            fields: *tile_fields
+
+  # ---------------------------------------------------------------- 4
+  - name: pages
+    label: Pages
+    type: group
+    items:
+      - name: page_about
+        label: About page
+        type: file
+        path: content/pages/about.json
+        fields:
+          - { name: title, label: Page title, type: string, required: true }
+          - { name: intro, label: Introduction, type: text }
+          - { name: image, label: Picture, type: image, options: { path: general } }
+          - { name: imageAlt, component: image_alt }
+          - { name: backgroundHeading, label: Company background heading, type: string }
+          - { name: background, label: Company background, type: rich-text }
+          - { name: mission, label: Mission, description: Hidden while empty., type: text }
+          - { name: vision, label: Vision, description: Hidden while empty., type: text }
+          - { name: valuesHeading, label: Values heading, type: string }
+          - name: values
+            label: Core values
+            description: Hidden while empty.
+            type: object
+            list: *tile_list
+            fields:
+              - { name: title, label: Value, type: string, required: true }
+              - { name: description, label: Description, type: text }
+          - { name: capabilitiesHeading, label: What we offer heading, type: string }
+          - name: capabilities
+            label: What we offer
+            type: object
+            list: *tile_list
+            fields:
+              - { name: title, label: Title, type: string, required: true }
+              - { name: description, label: Description, type: text }
+              - { name: href, component: link }
+          - { name: whyHeading, label: Why buy from us heading, type: string }
+          - { name: why, label: Why buy from us, type: text }
+          - { name: ctaHeading, label: Closing banner heading, type: string }
+          - { name: ctaText, label: Closing banner text, type: text }
+          - { name: seoTitle, component: seo_title }
+          - { name: seoDescription, component: seo_description }
+      - name: page_contact
+        label: Contact page
+        type: file
+        path: content/pages/contact.json
+        fields:
+          - { name: title, label: Page title, type: string, required: true }
+          - { name: intro, label: Introduction, type: text }
+          - { name: ctaHeading, label: Quote box heading, type: string }
+          - { name: ctaText, label: Quote box text, type: text }
+          - { name: faqHeading, label: Questions heading, type: string }
+          - name: faqs
+            label: Questions and answers
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{question}" }
+            fields:
+              - { name: question, label: Question, type: string, required: true }
+              - { name: answer, label: Answer, type: text, required: true }
+          - { name: wholesaleHeading, label: Wholesale banner heading, type: string }
+          - { name: wholesaleText, label: Wholesale banner text, type: text }
+          - { name: seoTitle, component: seo_title }
+          - { name: seoDescription, component: seo_description }
+      - name: page_quote
+        label: Quote page
+        type: file
+        path: content/pages/quote.json
+        fields:
+          - { name: title, label: Page title, type: string, required: true }
+          - { name: intro, label: Introduction, type: text }
+          - { name: seoTitle, component: seo_title }
+          - { name: seoDescription, component: seo_description }
+      - name: page_listings
+        label: Product, category and news lists
+        type: file
+        path: content/pages/listings.json
+        fields:
+          - name: products
+            label: All products page
+            type: object
+            fields: &listing_fields
+              - { name: title, label: Page title, type: string, required: true }
+              - { name: intro, label: Introduction, type: text }
+              - { name: seoDescription, component: seo_description }
+          - { name: categories, label: Categories page, type: object, fields: *listing_fields }
+          - { name: news, label: News page, type: object, fields: *listing_fields }
+      - name: text_pages
+        label: Policies and other pages
+        type: collection
+        path: content/pages/legal
+        filename: "{fields.slug}.md"
+        create: { label: Add a page }
+        view: { fields: [title, visible], primary: title }
+        fields:
+          - { name: title, label: Page title, type: string, required: true }
+          - { name: slug, component: slug }
+          - { name: visible, component: visible }
+          - { name: seoDescription, component: seo_description }
+          - { name: body, label: Page text, type: rich-text }
+
+  # ---------------------------------------------------------------- 5
+  - name: services_group
+    label: Services
+    type: group
+    items:
+      - name: page_services
+        label: Services page
+        type: file
+        path: content/pages/services.json
+        fields:
+          - { name: title, label: Page title, type: string, required: true }
+          - { name: intro, label: Introduction, type: text }
+          - { name: image, label: Top picture, type: image, options: { path: services } }
+          - { name: imageAlt, component: image_alt }
+          - { name: processHeading, label: Steps heading, type: string }
+          - name: process
+            label: Steps
+            type: object
+            list: *tile_list
+            fields:
+              - { name: title, label: Step, type: string, required: true }
+              - { name: description, label: Description, type: text }
+          - { name: galleryHeading, label: Gallery heading, type: string }
+          - { name: ctaHeading, label: Closing banner heading, type: string }
+          - { name: ctaText, label: Closing banner text, type: text }
+          - { name: seoTitle, component: seo_title }
+          - { name: seoDescription, component: seo_description }
+      - name: services
+        label: Service list
+        type: file
+        path: content/services/services.json
+        fields:
+          - name: items
+            label: Services
+            type: object
+            list: *tile_list
+            fields:
+              - { name: visible, component: visible }
+              - { name: title, label: Service name, type: string, required: true }
+              - { name: slug, component: slug }
+              - { name: description, label: Description, type: text }
+              - { name: examples, label: Tick list, type: string, list: true }
+              - { name: image, label: Picture, type: image, options: { path: services } }
+              - { name: imageAlt, component: image_alt }
+      - name: gallery
+        label: Gallery
+        type: file
+        path: content/services/gallery.json
+        fields:
+          - name: items
+            label: Pictures
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: "{index}. {caption}" }
+            fields:
+              - { name: visible, component: visible }
+              - { name: image, label: Picture, type: image, required: true, options: { path: services } }
+              - { name: caption, label: Caption, type: string, required: true }
+
+  # ---------------------------------------------------------------- 6
+  - name: news
+    label: News and articles
+    type: collection
+    icon: News01
+    path: content/news
+    filename: "{fields.slug}.md"
+    create: { label: Write an article }
+    view:
+      fields: [title, date, category, visible]
+      primary: title
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: slug, component: slug }
+      - { name: date, label: Publication date, type: date, required: true }
+      - { name: category, label: Category, description: Such as Buying advice or Repairs., type: string }
+      - { name: author, label: Author, type: string, default: Greatness IT Complex }
+      - { name: image, label: Main picture, type: image, options: { path: news } }
+      - { name: imageAlt, component: image_alt }
+      - { name: summary, label: Summary, type: text, required: true, options: { maxlength: 200 } }
+      - { name: visible, label: Publish, description: Leave this off to keep the article as a draft., type: boolean, default: false }
+      - { name: seoTitle, component: seo_title }
+      - { name: seoDescription, component: seo_description }
+      - { name: body, label: Article, type: rich-text, options: { path: news } }
+
+  # ---------------------------------------------------------------- 7
+  - name: testimonials
+    label: Testimonials
+    type: collection
+    icon: QuoteUp
+    path: content/testimonials
+    format: json
+    filename: "{fields.name}.json"
+    exclude: [.gitkeep]
+    create: { label: Add a testimonial }
+    view: { fields: [name, company, order, visible], primary: name, default: { sort: order, order: asc } }
+    fields:
+      - { name: name, label: Customer name, type: string, required: true }
+      - { name: company, label: Company or organisation, type: string }
+      - { name: quote, label: What they said, description: Only use words the customer has agreed to share., type: text, required: true }
+      - { name: image, label: Photo, description: Optional., type: image, options: { path: testimonials } }
+      - { name: order, label: Display order, description: Lower numbers come first., type: number, default: 10 }
+      - { name: visible, component: visible }
+
+  # ---------------------------------------------------------------- 8
+  - name: settings
+    label: Site settings
+    type: group
+    items:
+      - name: site_general
+        label: Company information
+        type: file
+        path: content/site/general.json
+        fields:
+          - { name: businessName, label: Business name, type: string, required: true }
+          - { name: logo, label: Logo, type: image, options: { path: general } }
+          - { name: logoLight, label: White logo, description: Shown on the navy footer., type: image, options: { path: general } }
+          - { name: logoMark, label: Logo symbol, description: Shown beside the business name in the header., type: image, options: { path: general } }
+          - { name: tagline, label: Tagline, type: string }
+          - { name: description, label: Company description, description: Shown in the footer., type: text }
+          - { name: copyright, label: Copyright statement, description: The year is added for you., type: string }
+      - name: site_contact
+        label: Contact information
+        type: file
+        path: content/site/contact.json
+        fields:
+          - name: primaryPhone
+            label: Main telephone
+            type: string
+            pattern: &phone { regex: "^\\+?[0-9]{10,15}$", message: Use digits only, such as 0547308636 }
+          - { name: secondaryPhone, label: Second telephone, type: string, pattern: *phone }
+          - name: whatsapp
+            label: WhatsApp number
+            description: Used by every WhatsApp button. Start with 233 and leave out the first 0.
+            type: string
+            pattern: { regex: "^[1-9][0-9]{9,14}$", message: Use digits only and start with the country code, such as 233547308636 }
+          - name: email
+            label: Email
+            description: Once this is filled in, quote requests can be sent by email.
+            type: string
+            pattern: { regex: "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$", message: Enter a full email address }
+          - { name: address, label: Address, type: text }
+          - name: openingHours
+            label: Opening hours
+            description: Hidden while empty.
+            type: object
+            list: { collapsible: { summary: "{days}: {hours}" } }
+            fields:
+              - { name: days, label: Days, description: Such as Monday to Friday., type: string, required: true }
+              - { name: hours, label: Hours, description: Such as 8am to 6pm, or Closed., type: string, required: true }
+          - { name: mapUrl, label: Google Maps link, type: string }
+          - name: mapEmbedUrl
+            label: Google Maps embed address
+            description: In Google Maps choose Share, then Embed a map, and copy only the address inside src="...".
+            type: string
+            pattern: { regex: "^https://www\\.google\\.com/maps/embed.*$", message: The address must start with https://www.google.com/maps/embed }
+      - name: site_social
+        label: Social media
+        type: file
+        path: content/site/social.json
+        fields:
+          - { name: handle, label: Account name, type: string }
+          - { name: tiktok, label: TikTok link, type: string }
+          - { name: instagram, label: Instagram link, type: string }
+          - { name: facebook, label: Facebook link, type: string }
+          - { name: linkedin, label: LinkedIn link, type: string }
+          - name: other
+            label: Other links
+            type: object
+            list: { collapsible: { summary: "{label}" } }
+            fields:
+              - { name: label, label: Name, type: string, required: true }
+              - { name: href, label: Link, type: string, required: true }
+      - name: site_seo
+        label: Search and sharing
+        type: file
+        path: content/site/seo.json
+        fields:
+          - { name: defaultTitle, label: Homepage title, type: string, required: true }
+          - { name: defaultDescription, label: Default description, type: text, options: { maxlength: 170 } }
+          - { name: shareImage, label: Sharing picture, description: Shown when a link is shared. Best at 1200 by 630 pixels., type: image, options: { path: general } }
+          - name: siteUrl
+            label: Website address
+            description: Your own domain, such as https://www.example.com. Leave empty to use the address from the host.
+            type: string
+            pattern: { regex: "^https://[^/\\s]+$", message: Start with https:// and leave out the final / }
+      - name: site_forms
+        label: Form connections
+        type: file
+        path: content/site/forms.json
+        fields:
+          - name: quoteEndpoint
+            label: Quote form address
+            description: Optional. The address from a form service such as Formspree. While empty, requests go by email or WhatsApp.
+            type: string
+          - name: newsletterEndpoint
+            label: Newsletter form address
+            description: Optional. While empty, the homepage shows your social pages instead of a sign-up form.
+            type: string
+          - { name: customerTypes, label: Types of customer, description: Choices in the quote form., type: string, list: true }
+      - name: site_navigation
+        label: Menus
+        type: file
+        path: content/site/navigation.json
+        fields:
+          - { name: quoteLabel, label: Quote button text, type: string, required: true }
+          - { name: menu, label: Main menu, component: menu_links }
+          - { name: footerLinks, label: Footer quick links, component: menu_links }
+          - { name: legalLinks, label: Bottom links, component: menu_links }

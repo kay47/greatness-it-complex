@@ -1,0 +1,10 @@
+{
+  "name": "Laptops",
+  "slug": "laptops",
+  "shortDescription": "Everyday, business and gaming laptops.",
+  "description": "From slim machines for school and office work to gaming laptops with more power. Ask us for current models, specifications and prices.",
+  "image": "/media/categories/laptops.webp",
+  "imageAlt": "Laptops",
+  "order": 1,
+  "visible": true
+}

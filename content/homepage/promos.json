@@ -1,0 +1,31 @@
+{
+  "items": [
+    {
+      "visible": true,
+      "title": "Repairs and upgrades",
+      "description": "Bring in a laptop that is slow, damaged or will not start.",
+      "linkLabel": "See repairs",
+      "href": "/services#repair-and-upgrades",
+      "image": "/media/services/repair.webp",
+      "imageAlt": "Technician repairing an open laptop with hand tools"
+    },
+    {
+      "visible": true,
+      "title": "Buy wholesale",
+      "description": "Ask for a price on several units at once.",
+      "linkLabel": "Ask for a wholesale price",
+      "href": "/quote",
+      "image": "/media/homepage/wholesale.webp",
+      "imageAlt": "Three convertible laptops side by side"
+    },
+    {
+      "visible": true,
+      "title": "Software installation",
+      "description": "Get your laptop set up and ready to use.",
+      "linkLabel": "See software installation",
+      "href": "/services#software-installation",
+      "image": "/media/services/software.webp",
+      "imageAlt": "Laptop screen showing a Windows desktop"
+    }
+  ]
+}

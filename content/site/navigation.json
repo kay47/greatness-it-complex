@@ -1,0 +1,84 @@
+{
+  "quoteLabel": "Request a quote",
+  "menu": [
+    {
+      "label": "Home",
+      "href": "/",
+      "visible": true
+    },
+    {
+      "label": "About us",
+      "href": "/about",
+      "visible": true
+    },
+    {
+      "label": "Products",
+      "href": "/products",
+      "visible": true
+    },
+    {
+      "label": "Categories",
+      "href": "/categories",
+      "visible": true
+    },
+    {
+      "label": "Services",
+      "href": "/services",
+      "visible": true
+    },
+    {
+      "label": "News",
+      "href": "/news",
+      "visible": true
+    },
+    {
+      "label": "Contact",
+      "href": "/contact",
+      "visible": true
+    }
+  ],
+  "footerLinks": [
+    {
+      "label": "About us",
+      "href": "/about",
+      "visible": true
+    },
+    {
+      "label": "All products",
+      "href": "/products",
+      "visible": true
+    },
+    {
+      "label": "Services",
+      "href": "/services",
+      "visible": true
+    },
+    {
+      "label": "News and advice",
+      "href": "/news",
+      "visible": true
+    },
+    {
+      "label": "Request a quote",
+      "href": "/quote",
+      "visible": true
+    },
+    {
+      "label": "Contact",
+      "href": "/contact",
+      "visible": true
+    }
+  ],
+  "legalLinks": [
+    {
+      "label": "Privacy policy",
+      "href": "/privacy",
+      "visible": true
+    },
+    {
+      "label": "Terms and conditions",
+      "href": "/terms",
+      "visible": true
+    }
+  ]
+}

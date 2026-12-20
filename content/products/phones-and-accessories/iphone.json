@@ -1,0 +1,20 @@
+{
+  "name": "iPhone",
+  "slug": "iphone",
+  "category": "phones-and-accessories",
+  "productType": "Phone",
+  "shortDescription": "iPhone with two rear cameras.",
+  "description": "The standard iPhone with two rear cameras.\n\nModels change, so send us a message for the exact specifications, price and availability.\n\n**Tell us when you ask:**\n\n- The generation you want\n- Storage size and colour",
+  "image": "/media/products/iphone.webp",
+  "imageAlt": "Green iPhone, front and back",
+  "gallery": [],
+  "specifications": [],
+  "packaging": [],
+  "price": null,
+  "availability": "ask",
+  "label": "",
+  "featured": true,
+  "visible": true,
+  "seoTitle": "",
+  "seoDescription": ""
+}

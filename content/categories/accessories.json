@@ -1,0 +1,10 @@
+{
+  "name": "Accessories",
+  "slug": "accessories",
+  "shortDescription": "Earbuds, smartwatches and more.",
+  "description": "Add-ons for your laptop and phone. If you cannot see what you need here, send us a message and ask.",
+  "image": "/media/categories/accessories.webp",
+  "imageAlt": "Accessories",
+  "order": 3,
+  "visible": true
+}

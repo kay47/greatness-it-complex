@@ -1,0 +1,10 @@
+{
+  "name": "Phones & Accessories",
+  "slug": "phones-and-accessories",
+  "shortDescription": "Phones and the things that go with them.",
+  "description": "Phones for everyday use, with accessories to match. Ask us which models, colours and storage sizes are available today.",
+  "image": "/media/categories/phones.webp",
+  "imageAlt": "Phones & Accessories",
+  "order": 2,
+  "visible": true
+}

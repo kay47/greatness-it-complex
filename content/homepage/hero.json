@@ -1,0 +1,36 @@
+{
+  "slides": [
+    {
+      "visible": true,
+      "headline": "The right laptop for the work you do",
+      "description": "Tell us what you need it for and your budget. We will quote you on a laptop that fits.",
+      "primaryLabel": "See laptops",
+      "primaryHref": "/categories/laptops",
+      "secondaryLabel": "Request a quote",
+      "secondaryHref": "/quote",
+      "image": "/media/homepage/laptop-desk.webp",
+      "mobileImage": "",
+      "imageAlt": "Slim laptop open on a desk with its keyboard lit",
+      "layout": "circle",
+      "theme": "navy",
+      "align": "left",
+      "overlay": 50
+    },
+    {
+      "visible": true,
+      "headline": "One piece or a full order",
+      "description": "Laptops, phones and accessories, sold wholesale and retail.",
+      "primaryLabel": "Browse products",
+      "primaryHref": "/products",
+      "secondaryLabel": "Ask about wholesale",
+      "secondaryHref": "/quote",
+      "image": "/media/homepage/product-range.webp",
+      "mobileImage": "",
+      "imageAlt": "Laptops, phones, earbuds and smartwatches grouped together",
+      "layout": "cutout",
+      "theme": "light",
+      "align": "left",
+      "overlay": 50
+    }
+  ]
+}

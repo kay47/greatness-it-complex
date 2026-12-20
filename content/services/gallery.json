@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "visible": true,
+      "image": "/media/services/repair.webp",
+      "caption": "Laptop opened for repair"
+    },
+    {
+      "visible": true,
+      "image": "/media/homepage/wholesale.webp",
+      "caption": "Convertible laptops"
+    },
+    {
+      "visible": true,
+      "image": "/media/products/thin-laptop.webp",
+      "caption": "Slim laptop with backlit keyboard"
+    }
+  ]
+}
