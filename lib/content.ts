@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -46,11 +47,19 @@ export function toSlug(value: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-/** Returns the image path when the file exists, otherwise "". */
+/**
+ * Returns the image address when the file exists, otherwise "". The address ends
+ * in a code made from the picture itself, so replacing a picture under the same
+ * file name gives it a new address and browsers stop showing their saved copy.
+ */
 export function optionalImage(src: unknown): string {
   if (typeof src !== "string" || !src.trim()) return "";
   const clean = "/" + src.trim().replace(/^\/?(public\/)?/, "");
-  if (fs.existsSync(path.join(PUBLIC, clean))) return clean;
+  const file = path.join(PUBLIC, clean);
+  if (fs.existsSync(file)) {
+    const version = createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, 8);
+    return `${clean}?v=${version}`;
+  }
   warn(`image not found: ${src}`);
   return "";
 }

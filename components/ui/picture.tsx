@@ -10,7 +10,7 @@ export function Picture(props: { src: string; alt: string; sizes: string; classN
       fill
       sizes={sizes}
       quality={85}
-      unoptimized={src.endsWith(".svg")}
+      unoptimized={/\.svg(\?|$)/.test(src)}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : "auto"}
       className={className}
