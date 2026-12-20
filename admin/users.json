@@ -1,3 +1,11 @@
 {
-  "users": []
+  "users": [
+    {
+      "username": "superadmin",
+      "salt": "6pF0NfzZtsb+oWrwTQJvvw==",
+      "iv": "o5iHL+wozkdGfSJd",
+      "data": "B33gc0jt5qgip5/IaqT+ElfLJOjrdv3HTOhKubZIb8pkeJ5QnqK+Do7LDD78PMCTUiwU6tGxz7AOCsx0YQQxZI28vRsVr7Nz/9Ixn55TEfkIIkEuK0hC0Kj4wjMCALjEqXrETDHT2cPsiZNMgQ==",
+      "iterations": 600000
+    }
+  ]
 }
