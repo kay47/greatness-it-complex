@@ -10,7 +10,12 @@ export const viewport: Viewport = { themeColor: "#052c74" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GH">
-      <body>{children}</body>
+      <body>
+        {children}
+        <noscript>
+          <style>{".fade-picture { opacity: 1 !important } .blurred-copy { display: none }"}</style>
+        </noscript>
+      </body>
     </html>
   );
 }

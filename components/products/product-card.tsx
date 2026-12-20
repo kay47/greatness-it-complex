@@ -7,13 +7,13 @@ import { needsChoice, priceRange } from "@/lib/options";
 import type { ProductSummary } from "@/lib/types";
 
 /** The grid that product cards sit in, outside the catalogue. */
-export const productGrid = "grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-4 xl:grid-cols-5";
+export const productGrid = "grid grid-cols-2 gap-x-2 gap-y-4 sm:grid-cols-3 sm:gap-x-3 lg:grid-cols-4 xl:grid-cols-5";
 
 export function ProductCard({ product: p }: { product: ProductSummary }) {
   const href = `/products/${p.slug}`;
   const soldOut = p.availability === "out-of-stock";
   return (
-    <article className="group flex h-full flex-col text-center">
+    <article className="card-lift flex h-full flex-col rounded-tile bg-white p-1.5 pb-3 text-center">
       <Link href={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-square overflow-hidden rounded-tile bg-tile">
         <Picture src={p.image} alt="" sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 50vw" />
         {p.label && (

@@ -155,7 +155,7 @@ export function ProductDetail({ product, breadcrumbs, descriptionHtml, whatsapp 
         <div className="mt-5">
           <AddToCart product={product} choice={choice} soldOut={!result || result.soldOut} withQuantity />
         </div>
-        <p className="text-sm text-muted">
+        <p className="mt-2.5 text-sm text-muted">
           {availability[product.availability] ?? availability.ask}
           {price === null && " We confirm the price on WhatsApp before you pay."}
         </p>

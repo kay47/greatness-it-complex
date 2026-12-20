@@ -55,9 +55,9 @@ export default async function ProductPage(props: Props) {
       {related.length > 0 && (
         <section className="shell pb-6 pt-12">
           <SectionHeading heading="You may also like" linkLabel="View all products" href="/products" />
-          <ul className="grid grid-cols-2 gap-x-3 gap-y-7 sm:gap-x-5 md:grid-cols-4">
+          <ul className="grid grid-cols-2 gap-x-2 gap-y-4 sm:gap-x-3 md:grid-cols-4">
             {related.map((p) => (
-              <li key={p.slug}>
+              <li key={p.slug} data-reveal="">
                 <ProductCard product={p} />
               </li>
             ))}

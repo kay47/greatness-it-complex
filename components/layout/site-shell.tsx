@@ -1,7 +1,9 @@
+import { AddedMessage } from "@/components/cart/added-message";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { WhatsappIcon } from "@/components/ui/icons";
+import { ScrollReveal } from "@/components/ui/scroll-reveal";
 import { JsonLd } from "@/components/ui/json-ld";
 import { getCategories } from "@/lib/categories";
 import { getAnnouncement, getContact, getGeneral, getNavigation } from "@/lib/content";
@@ -46,11 +48,13 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with us on WhatsApp"
-          className="fixed bottom-4 right-4 z-30 grid size-12 [body:has(#cart)_&]:hidden place-items-center rounded-full bg-whatsapp text-white shadow-lg shadow-navy-deep/25 hover:bg-[#0b6437] sm:bottom-6 sm:right-6"
+          className="whatsapp-pulse fixed bottom-4 right-4 z-30 grid size-12 [body:has(#cart)_&]:hidden place-items-center rounded-full bg-whatsapp text-white shadow-lg shadow-navy-deep/25 hover:bg-[#0b6437] sm:bottom-6 sm:right-6"
         >
           <WhatsappIcon className="size-6" />
         </a>
       )}
+      <AddedMessage />
+      <ScrollReveal />
       <JsonLd data={organizationJsonLd()} />
     </>
   );

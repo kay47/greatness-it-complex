@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getContact, getGeneral, getSeo, getSocialLinks, optionalImage } from "./content";
+import { readPicture } from "./picture-src";
 import { priceRange } from "./options";
 import type { Article, Product } from "./types";
 
@@ -13,7 +14,7 @@ export function siteUrl(): string {
     (vercel ? "https://" + vercel : "http://localhost:3000");
   return url.replace(/\/+$/, "");
 }
-const absolute = (path: string) => siteUrl() + path;
+const absolute = (path: string) => siteUrl() + readPicture(path).src;
 
 export function pageMetadata(opts: {
   title?: string;
@@ -30,7 +31,7 @@ export function pageMetadata(opts: {
       ? opts.title
       : opts.title + " | " + business;
   const description = opts.description || seo.defaultDescription;
-  const share = opts.image || optionalImage(seo.shareImage);
+  const share = readPicture(opts.image || optionalImage(seo.shareImage)).src;
   const images = share ? [{ url: share, alt: opts.title || business }] : [];
   const shared = { title, description, url: opts.path, siteName: business, locale: "en_GH", images };
   return {

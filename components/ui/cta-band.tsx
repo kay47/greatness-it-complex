@@ -5,7 +5,7 @@ export function CtaBand(props: { heading: string; text: string; quoteLabel: stri
   if (!props.heading) return null;
   return (
     <section className="shell py-9 sm:py-12">
-      <div className="relative overflow-hidden rounded-tile bg-navy px-6 py-8 text-white sm:px-10 sm:py-9">
+      <div data-reveal="" className="relative overflow-hidden rounded-tile bg-navy px-6 py-8 text-white sm:px-10 sm:py-9">
         <Pixels
           className="absolute -right-2 top-6 hidden w-32 md:block"
           colors={{ a: "#ff8a00", b: "#ffffff", c: "#0b5bd3" }}

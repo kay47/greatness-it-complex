@@ -40,6 +40,10 @@ The menus are the same in `/admin` and Pages CMS.
 
 Uploaded pictures are saved in `public/media/`.
 
+## Pictures
+
+`npm run dev` and `npm run build` first make a tiny blurred copy of each picture (`scripts/make-blurs.mjs`, saved in `.blurs.json`, which Git ignores). It shows while the real picture loads.
+
 ## Prices, sizes and colours
 
 Open a product in `/admin` or Pages CMS.

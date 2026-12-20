@@ -52,7 +52,7 @@ export default async function CategoryPage({ params }: Props) {
           <SectionHeading heading="Other categories" />
           <ul className={categoryGrid}>
             {related.map((c) => (
-              <li key={c.slug}>
+              <li key={c.slug} data-reveal="">
                 <CategoryCard category={c} />
               </li>
             ))}

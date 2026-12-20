@@ -51,7 +51,15 @@ function subscribe(listener: () => void) {
 
 export const useCart = () => useSyncExternalStore(subscribe, read, () => NONE);
 
-export const addToCart = (line: OrderLine) => write(readLines([...read(), line]));
+/** What was added last on this page, for the message and the cart icon. */
+type Added = { id: number; name: string; quantity: number };
+let lastAdded: Added | null = null;
+export const useLastAdded = () => useSyncExternalStore(subscribe, () => lastAdded, () => null);
+
+export function addToCart(line: OrderLine, name: string) {
+  lastAdded = { id: (lastAdded?.id ?? 0) + 1, name, quantity: line.quantity };
+  write(readLines([...read(), line]));
+}
 
 /** `key` comes from lineKey(). A quantity of 0 removes the line. */
 export function setQuantity(key: string, quantity: number) {

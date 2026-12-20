@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
+import { withBlur } from "./picture-src";
 import type {
   AboutPage,
   Announcement,
@@ -52,7 +53,7 @@ export function toSlug(value: string): string {
  * in a code made from the picture itself, so replacing a picture under the same
  * file name gives it a new address and browsers stop showing their saved copy.
  */
-export function optionalImage(src: unknown): string {
+function pictureAddress(src: unknown): string {
   if (typeof src !== "string" || !src.trim()) return "";
   const clean = "/" + src.trim().replace(/^\/?(public\/)?/, "");
   const file = path.join(PUBLIC, clean);
@@ -62,6 +63,22 @@ export function optionalImage(src: unknown): string {
   }
   warn(`image not found: ${src}`);
   return "";
+}
+/** Made by scripts/make-blurs.mjs. Without it, pictures simply load with no blur. */
+function readBlurs(): Record<string, string> {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(process.cwd(), ".blurs.json"), "utf8")) as Record<string, string>;
+  } catch {
+    return {};
+  }
+}
+let blurs: Record<string, string> | undefined;
+
+/** A picture address with its blurred copy attached, for the Picture component. */
+export function optionalImage(src: unknown): string {
+  const address = pictureAddress(src);
+  if (!blurs || process.env.NODE_ENV !== "production") blurs = readBlurs();
+  return withBlur(address, blurs[address.split("?v=")[1]]);
 }
 /** Same, but falls back to the shared placeholder picture. */
 export const image = (src: unknown): string => optionalImage(src) || PLACEHOLDER;
@@ -148,9 +165,9 @@ export function getGeneral(): General {
   });
   return {
     ...g,
-    logo: optionalImage(g.logo),
-    logoLight: optionalImage(g.logoLight),
-    logoMark: optionalImage(g.logoMark),
+    logo: pictureAddress(g.logo),
+    logoLight: pictureAddress(g.logoLight),
+    logoMark: pictureAddress(g.logoMark),
   };
 }
 

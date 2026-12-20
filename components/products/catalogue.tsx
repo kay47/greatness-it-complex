@@ -221,9 +221,9 @@ export function Catalogue({ products, byCategory }: { products: ProductSummary[]
 
         <div>
           {results.length > 0 ? (
-            <ul className="grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:gap-x-5 xl:grid-cols-4">
+            <ul className="grid grid-cols-2 gap-x-2 gap-y-4 sm:grid-cols-3 sm:gap-x-3 xl:grid-cols-4">
               {results.slice(0, limit).map((p) => (
-                <li key={p.slug}>
+                <li key={p.slug} data-reveal="">
                   <ProductCard product={p} />
                 </li>
               ))}

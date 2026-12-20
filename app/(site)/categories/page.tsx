@@ -16,7 +16,7 @@ export default function CategoriesPage() {
       <PageHeader title={page.title} intro={page.intro} crumbs={[{ label: "Categories" }]} />
       <ul className={`shell pb-14 ${categoryGrid}`}>
         {getCategoriesWithCounts().map((c) => (
-          <li key={c.slug}>
+          <li key={c.slug} data-reveal="">
             <CategoryCard category={c} />
           </li>
         ))}

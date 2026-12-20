@@ -66,7 +66,7 @@ function Categories(section: Section) {
       <SectionHeading {...section} />
       <ul className={categoryGrid}>
         {categories.map((c) => (
-          <li key={c.slug}>
+          <li key={c.slug} data-reveal="">
             <CategoryCard category={c} />
           </li>
         ))}
@@ -106,7 +106,7 @@ function Promos(section: Section) {
   return (
     <section className={wrap}>
       <SectionHeading {...section} />
-      <div className={`grid gap-4 lg:gap-5 ${others.length ? "lg:grid-cols-2" : ""}`}>
+      <div data-reveal="" className={`grid gap-4 lg:gap-5 ${others.length ? "lg:grid-cols-2" : ""}`}>
         <PromoTile tile={lead} large />
         {others.length > 0 && (
           <div className="grid gap-4 lg:gap-5">
@@ -128,7 +128,7 @@ function Featured(section: Section) {
       <SectionHeading {...section} />
       <ul className={productGrid}>
         {products.map((p) => (
-          <li key={p.slug}>
+          <li key={p.slug} data-reveal="">
             <ProductCard product={p} />
           </li>
         ))}
@@ -142,7 +142,7 @@ function Features(section: Section) {
   if (!features.length) return null;
   return (
     <section className={wrap}>
-      <div className="rounded-tile bg-tile px-5 py-6 sm:px-8 sm:py-7">
+      <div data-reveal="" className="rounded-tile bg-tile px-5 py-6 sm:px-8 sm:py-7">
         <SectionHeading {...section} />
         <ul className="grid gap-x-7 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
           {features.map((f, i) => {
@@ -166,7 +166,7 @@ function Services(section: Section) {
   if (!services.length) return null;
   return (
     <section className={wrap}>
-      <div className="grid gap-x-16 gap-y-6 border-t-2 border-navy pt-6 lg:grid-cols-2 lg:pt-8">
+      <div data-reveal="" className="grid gap-x-16 gap-y-6 border-t-2 border-navy pt-6 lg:grid-cols-2 lg:pt-8">
         <div>
           <h2 className="h-section">{section.heading}</h2>
           <p className="mt-2 max-w-lg text-muted">{section.text}</p>
@@ -204,7 +204,7 @@ function Audiences(section: Section) {
       <SectionHeading {...section} />
       <ul className="grid gap-4 md:grid-cols-2 lg:gap-5">
         {items.map((item, i) => (
-          <li key={i} className={`flex flex-col overflow-hidden rounded-tile ${i % 2 ? "bg-orange" : "bg-tile"}`}>
+          <li key={i} data-reveal="" className={`flex flex-col overflow-hidden rounded-tile ${i % 2 ? "bg-orange" : "bg-tile"}`}>
             {item.image && (
               <div className="relative aspect-[16/6]">
                 <Picture src={item.image} alt={item.imageAlt} sizes="(min-width: 768px) 50vw, 100vw" />
@@ -234,7 +234,7 @@ function Testimonials(section: Section) {
       <SectionHeading {...section} />
       <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {testimonials.map((t) => (
-          <li key={t.slug}>
+          <li key={t.slug} data-reveal="">
             <figure className="flex h-full flex-col justify-between gap-6 rounded-tile bg-tile p-7">
               <blockquote className="text-lg">“{t.quote}”</blockquote>
               <figcaption className="flex items-center gap-3">
@@ -264,7 +264,7 @@ function News(section: Section) {
       <SectionHeading {...section} />
       <ul className="grid gap-x-5 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
         {articles.map((a) => (
-          <li key={a.slug}>
+          <li key={a.slug} data-reveal="">
             <ArticleCard article={a} />
           </li>
         ))}
@@ -281,7 +281,7 @@ function Newsletter(section: Section) {
   if (!endpoint && !links.length) return null;
   return (
     <section className={wrap}>
-      <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-4 border-y border-line py-6">
+      <div data-reveal="" className="flex flex-wrap items-center justify-between gap-x-12 gap-y-4 border-y border-line py-6">
         <div>
           <h2 className="h-section">{section.heading}</h2>
           <p className="mt-2 text-muted">
@@ -302,7 +302,7 @@ function Visit(section: Section) {
   if (!contact.address && !phones.length) return null;
   return (
     <section className={wrap}>
-      <div className="grid gap-x-12 gap-y-8 lg:grid-cols-[1fr_1fr]">
+      <div data-reveal="" className="grid gap-x-12 gap-y-8 lg:grid-cols-[1fr_1fr]">
         <div>
           <h2 className="h-section">{section.heading}</h2>
           {section.text && <p className="mt-3 max-w-md text-muted">{section.text}</p>}

@@ -6,7 +6,7 @@ type Props = { heading: string; text?: string; linkLabel?: string; href?: string
 export function SectionHeading({ heading, text, linkLabel, href }: Props) {
   if (!heading && !text) return null;
   return (
-    <div className="mb-4 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 sm:mb-5">
+    <div data-reveal="" className="mb-4 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 sm:mb-5">
       <div>
         {heading && <h2 className="h-section">{heading}</h2>}
         {text && <p className="mt-1 max-w-xl text-muted">{text}</p>}
