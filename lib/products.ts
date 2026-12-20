@@ -55,9 +55,9 @@ export function summarise(products: Product[]): ProductSummary[] {
     image: p.image,
     imageAlt: p.imageAlt,
     price: p.price,
+    availability: p.availability,
     label: p.label,
     featured: p.featured,
-    whatsappHref: productWhatsappLink(p),
   }));
 }
 

@@ -26,9 +26,9 @@ export default function ServicesPage() {
       <header className="shell pt-6 sm:pt-8">
         <Breadcrumbs items={[{ label: "Services" }]} />
         <div className="mt-6 grid overflow-hidden rounded-tile bg-navy text-white lg:grid-cols-2">
-          <div className="p-6 sm:p-10 lg:p-14">
+          <div className="p-6 sm:p-8">
             <h1 className="h-page">{page.title}</h1>
-            <p className="mt-4 max-w-md text-lg text-white/85">{page.intro}</p>
+            <p className="mt-4 max-w-md text-white/85">{page.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="/quote">{quoteLabel}</Button>
               <WhatsappButton href={whatsappLink(number, messages.service(business, "my device"))} variant="ghost">
@@ -56,7 +56,7 @@ export default function ServicesPage() {
             </div>
             <div>
               <h2 className="h-section">{s.title}</h2>
-              <p className="mt-3 max-w-xl text-lg text-muted">{s.description}</p>
+              <p className="mt-3 max-w-xl text-muted">{s.description}</p>
               {s.examples.length > 0 && (
                 <ul className="mt-5 space-y-2">
                   {s.examples.map((e) => (
@@ -76,7 +76,7 @@ export default function ServicesPage() {
       </div>
 
       {page.process.length > 0 && (
-        <section className="shell py-10 sm:py-14">
+        <section className="shell py-8">
           <SectionHeading heading={page.processHeading} />
           <ol className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
             {page.process.map((step, i) => (

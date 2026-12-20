@@ -1,6 +1,6 @@
 # Greatness IT Complex website
 
-A static Next.js site. All content lives in `content/` and can be edited at `/admin` on the website or in [Pages CMS](https://pagescms.org). Both edit the same files in this repository, so a change made in one shows in the other. There is no server or database to run.
+A static Next.js site. All content lives in `content/` and can be edited at `/admin` on the website or in [Pages CMS](https://pagescms.org). Both edit the same files in this repository, so a change made in one shows in the other. Orders from the cart are the one thing kept outside the repository (see "Orders").
 
 ## Run it
 
@@ -39,6 +39,16 @@ The menus are the same in `/admin` and Pages CMS.
 | Where quote requests go | Site settings > Form connections |
 
 Uploaded pictures are saved in `public/media/`.
+
+## Orders
+
+Customers add products to the cart, give their name and phone number, and press **Order on WhatsApp**. The order is saved first, then WhatsApp opens with it written out. No payment is taken on the website.
+
+- **Where they are kept.** This repository is public, so orders are never saved in it. On Netlify they go into Netlify Blobs, the site's private storage, which needs no setup. On your own computer (`npm run dev`) they go into `.data/orders`, which Git ignores.
+- **Who can read them.** The website asks GitHub whether the person's admin sign-in can change this repository. Anyone else is refused.
+- **Prices** are read from `content/products` when the order arrives, so they cannot be changed in the browser. A product without a price is ordered as "price to be confirmed".
+- **If saving fails**, WhatsApp still opens with the whole order, and the customer is told that the shop only sees it if they send the message.
+- **Another host.** Saving needs Netlify. On any other host, change `lib/server/order-store.ts`.
 
 ## The admin page
 

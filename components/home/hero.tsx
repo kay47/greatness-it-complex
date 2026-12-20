@@ -29,11 +29,11 @@ function Slide({ slide, first }: { slide: HeroSlide; first: boolean }) {
   const Heading = first ? "h1" : "h2";
   const text = (
     <div className={`relative max-w-xl ${slide.layout === "background" ? textAlign[slide.align] : ""}`}>
-      <Heading className="text-[clamp(2.25rem,1.3rem+3.9vw,4.25rem)] font-extrabold leading-[1.04]">{slide.headline}</Heading>
+      <Heading className="text-[clamp(1.75rem,1.3rem+1.9vw,2.875rem)] font-extrabold leading-[1.08]">{slide.headline}</Heading>
       {slide.description && (
-        <p className={`mt-5 max-w-md text-lg ${dark ? "text-white/85" : "text-muted"}`}>{slide.description}</p>
+        <p className={`mt-3 max-w-md ${dark ? "text-white/85" : "text-muted"}`}>{slide.description}</p>
       )}
-      <div className="actions mt-7 flex flex-wrap gap-3">
+      <div className="actions mt-5 flex flex-wrap gap-3">
         {slide.primaryLabel && slide.primaryHref && <Button href={slide.primaryHref}>{slide.primaryLabel}</Button>}
         {slide.secondaryLabel && slide.secondaryHref && (
           <Button href={slide.secondaryHref} variant={dark ? "ghost" : "outline"}>
@@ -46,10 +46,10 @@ function Slide({ slide, first }: { slide: HeroSlide; first: boolean }) {
 
   if (slide.layout === "background") {
     return (
-      <div className="relative flex h-full min-h-[520px] items-end bg-navy-deep text-white md:items-center">
+      <div className="relative flex h-full min-h-[380px] items-end bg-navy-deep text-white md:items-center">
         <SlideImage slide={slide} first={first} sizes="100vw" />
         <div className="absolute inset-0 bg-navy-deep" style={{ opacity: slide.overlay / 100 }} />
-        <div className="shell pb-24 pt-16">{text}</div>
+        <div className="shell pb-20 pt-12">{text}</div>
       </div>
     );
   }
@@ -60,13 +60,13 @@ function Slide({ slide, first }: { slide: HeroSlide; first: boolean }) {
       {slide.layout === "circle" ? (
         // A picture in the flyer's orange ring, running off the corner of the screen.
         <div
-          className={`relative h-[66vw] max-h-[340px] md:absolute md:inset-y-0 md:h-auto md:max-h-none md:w-1/2 ${flip ? "md:left-0" : "md:right-0"}`}
+          className={`relative h-[52vw] max-h-[280px] md:absolute md:inset-y-0 md:h-auto md:max-h-none md:w-1/2 ${flip ? "md:left-0" : "md:right-0"}`}
         >
           <div
-            className={`absolute -top-[14vw] size-[80vw] max-h-[420px] max-w-[420px] md:top-1/2 md:size-[min(54vw,760px)] md:max-h-none md:max-w-none md:-translate-y-[54%] ${flip ? "-left-[10vw] md:-left-[5vw]" : "-right-[10vw] md:-right-[5vw]"}`}
+            className={`absolute -top-[16vw] size-[66vw] max-h-[360px] max-w-[360px] md:top-1/2 md:size-[min(40vw,520px)] md:max-h-none md:max-w-none md:-translate-y-[54%] ${flip ? "-left-[8vw] md:left-[4vw]" : "-right-[8vw] md:right-[4vw]"}`}
           >
-            <div className="absolute inset-0 overflow-hidden rounded-full border-[7px] border-orange bg-navy-deep md:border-[11px]">
-              <SlideImage slide={slide} first={first} sizes="(min-width: 768px) 54vw, 80vw" />
+            <div className="absolute inset-0 overflow-hidden rounded-full border-[6px] border-orange bg-navy-deep md:border-[9px]">
+              <SlideImage slide={slide} first={first} sizes="(min-width: 1300px) 520px, (min-width: 768px) 40vw, 66vw" />
             </div>
             <Pixels
               className={`absolute bottom-[2%] w-[24%] ${flip ? "right-0 -scale-x-100" : "left-0"}`}
@@ -76,17 +76,17 @@ function Slide({ slide, first }: { slide: HeroSlide; first: boolean }) {
         </div>
       ) : (
         <div
-          className={`relative h-[52vw] max-h-[340px] md:absolute md:inset-y-0 md:h-auto md:max-h-none md:w-[56%] ${flip ? "md:left-0" : "md:right-0"}`}
+          className={`relative h-[44vw] max-h-[280px] md:absolute md:inset-y-0 md:h-auto md:max-h-none md:w-1/2 ${flip ? "md:left-0" : "md:right-0"}`}
         >
           <SlideImage
             slide={slide}
             first={first}
-            sizes="(min-width: 768px) 56vw, 100vw"
-            className="object-contain object-bottom mix-blend-multiply md:object-center md:pr-6"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-contain object-bottom mix-blend-multiply md:object-center md:py-8 md:pr-[5vw]"
           />
         </div>
       )}
-      <div className="shell relative flex items-center pb-24 pt-6 md:min-h-[clamp(480px,46vw,640px)] md:py-20">
+      <div className="shell relative flex items-center pb-20 pt-5 md:min-h-[clamp(350px,30vw,430px)] md:pb-20 md:pt-10">
         <div className={`md:w-[46%] ${flip ? "md:ml-auto" : ""}`}>{text}</div>
       </div>
     </div>
@@ -99,7 +99,7 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
   const go = (index: number) => setActive((index + slides.length) % slides.length);
   const current = slides[active];
   const dark = current.layout === "background" || current.theme === "navy";
-  const arrow = `grid size-11 place-items-center rounded-full border ${dark ? "border-white/40 text-white hover:bg-white/10" : "border-ink/25 hover:border-ink"}`;
+  const arrow = `grid size-10 place-items-center rounded-full border ${dark ? "border-white/40 text-white hover:bg-white/10" : "border-ink/25 hover:border-ink"}`;
 
   return (
     <section
@@ -127,7 +127,7 @@ export function Hero({ slides }: { slides: HeroSlide[] }) {
         ))}
       </div>
       {slides.length > 1 && (
-        <div className="absolute inset-x-0 bottom-5">
+        <div className="absolute inset-x-0 bottom-3">
           <div className="shell flex items-center gap-2">
             <button type="button" aria-label="Previous slide" className={arrow} onClick={() => go(active - 1)}>
               <ArrowLeft aria-hidden="true" className="size-5" />

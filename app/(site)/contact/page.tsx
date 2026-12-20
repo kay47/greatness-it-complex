@@ -40,7 +40,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHeader title={page.title} intro={page.intro} crumbs={[{ label: "Contact" }]} />
-      <div className="shell grid gap-x-16 gap-y-12 lg:grid-cols-2">
+      <div className="shell grid gap-x-16 gap-y-8 lg:grid-cols-2">
         <div className="divide-y divide-line border-y border-line">
           {phones.length > 0 && (
             <Row icon={<Phone className="size-6" />} title="Telephone">
@@ -90,7 +90,7 @@ export default function ContactPage() {
         </div>
 
         <div className="space-y-8">
-          <section className="rounded-tile bg-tile p-7 sm:p-10">
+          <section className="rounded-tile bg-tile p-6">
             <h2 className="h-section">{page.ctaHeading}</h2>
             <p className="mt-3 max-w-md text-muted">{page.ctaText}</p>
             <div className="mt-6 flex flex-wrap gap-3">

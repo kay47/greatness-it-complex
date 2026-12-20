@@ -13,7 +13,7 @@ const variants = {
 export type Variant = keyof typeof variants;
 
 export const buttonClass = (variant: Variant = "primary", className = "") =>
-  `inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 py-2.5 text-center font-semibold leading-tight transition-colors ${variants[variant]} ${className}`;
+  `inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 text-center font-semibold leading-tight transition-colors ${variants[variant]} ${className}`;
 
 export function Button(props: { href: string; variant?: Variant; className?: string; children: React.ReactNode }) {
   const { href, variant, className, children } = props;

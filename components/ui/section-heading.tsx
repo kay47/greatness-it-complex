@@ -6,15 +6,15 @@ type Props = { heading: string; text?: string; linkLabel?: string; href?: string
 export function SectionHeading({ heading, text, linkLabel, href }: Props) {
   if (!heading && !text) return null;
   return (
-    <div className="mb-7 flex flex-wrap items-end justify-between gap-x-8 gap-y-4 sm:mb-9">
+    <div className="mb-4 flex flex-wrap items-end justify-between gap-x-8 gap-y-2 sm:mb-5">
       <div>
         {heading && <h2 className="h-section">{heading}</h2>}
-        {text && <p className="mt-2 max-w-xl text-muted">{text}</p>}
+        {text && <p className="mt-1 max-w-xl text-muted">{text}</p>}
       </div>
       {linkLabel && href && (
         <Link
           href={href}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-navy px-5 text-[0.95rem] font-semibold text-white transition-colors hover:bg-blue"
+          className="inline-flex min-h-10 items-center gap-1 text-sm font-semibold text-blue underline-offset-4 hover:underline"
         >
           {linkLabel}
           <ArrowUpRight aria-hidden="true" className="size-4" />

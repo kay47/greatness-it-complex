@@ -28,10 +28,10 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
 
 export function PageHeader({ title, intro, crumbs }: { title: string; intro?: string; crumbs: Crumb[] }) {
   return (
-    <header className="shell pb-8 pt-6 sm:pb-12 sm:pt-8">
+    <header className="shell pb-5 pt-4 sm:pb-7">
       <Breadcrumbs items={crumbs} />
-      <h1 className="h-page mt-6">{title}</h1>
-      {intro && <p className="mt-4 max-w-2xl text-lg text-muted">{intro}</p>}
+      <h1 className="h-page mt-2">{title}</h1>
+      {intro && <p className="mt-1.5 max-w-2xl text-muted">{intro}</p>}
     </header>
   );
 }

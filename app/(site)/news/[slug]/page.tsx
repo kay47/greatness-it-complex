@@ -44,7 +44,7 @@ export default async function ArticlePage({ params }: Props) {
 
   return (
     <>
-      <article className="mx-auto max-w-[860px] px-4 pb-12 pt-6 sm:px-8 sm:pt-8">
+      <article className="mx-auto max-w-[780px] px-4 pb-12 pt-6 sm:px-8 sm:pt-8">
         <Link href="/news" className="inline-flex min-h-11 items-center gap-2 font-semibold text-blue hover:underline">
           <ArrowLeft aria-hidden="true" className="size-4" /> Back to news
         </Link>
@@ -63,7 +63,7 @@ export default async function ArticlePage({ params }: Props) {
         </a>
       </article>
       {related.length > 0 && (
-        <section className="shell border-t border-line py-12 sm:py-16">
+        <section className="shell border-t border-line py-9">
           <SectionHeading heading="More to read" linkLabel="All articles" href="/news" />
           <ul className="grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((a) => (

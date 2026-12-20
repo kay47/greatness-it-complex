@@ -118,8 +118,8 @@ export type Product = {
 /** The part of a product that is sent to the browser for cards and filtering. */
 export type ProductSummary = Pick<
   Product,
-  "name" | "slug" | "category" | "productType" | "shortDescription" | "image" | "imageAlt" | "price" | "label" | "featured"
-> & { categoryName: string; whatsappHref: string };
+  "name" | "slug" | "category" | "productType" | "shortDescription" | "image" | "imageAlt" | "price" | "availability" | "label" | "featured"
+> & { categoryName: string };
 
 /* ---------- Services, testimonials, news ---------- */
 

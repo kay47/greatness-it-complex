@@ -1,4 +1,4 @@
-import { CategoryCard } from "@/components/categories/category-card";
+import { CategoryCard, categoryGrid } from "@/components/categories/category-card";
 import { PageHeader } from "@/components/ui/page-header";
 import { getCategoriesWithCounts } from "@/lib/categories";
 import { getListings } from "@/lib/content";
@@ -14,7 +14,7 @@ export default function CategoriesPage() {
   return (
     <>
       <PageHeader title={page.title} intro={page.intro} crumbs={[{ label: "Categories" }]} />
-      <ul className="shell grid gap-4 pb-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+      <ul className={`shell pb-14 ${categoryGrid}`}>
         {getCategoriesWithCounts().map((c) => (
           <li key={c.slug}>
             <CategoryCard category={c} />

@@ -1,12 +1,12 @@
 import { notFound } from "next/navigation";
+import { AddToCart } from "@/components/cart/add-to-cart";
 import { Gallery } from "@/components/products/gallery";
-import { ProductCard } from "@/components/products/product-card";
-import { Button, WhatsappButton } from "@/components/ui/button";
+import { ProductCard, productGrid } from "@/components/products/product-card";
+import { WhatsappButton } from "@/components/ui/button";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Breadcrumbs } from "@/components/ui/page-header";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getCategories } from "@/lib/categories";
-import { getNavigation } from "@/lib/content";
 import { formatPrice } from "@/lib/format";
 import { renderMarkdown } from "@/lib/markdown";
 import { getProducts, getRelatedProducts, productWhatsappLink, summarise } from "@/lib/products";
@@ -43,11 +43,11 @@ export default async function ProductPage(props: Props) {
   const product = await find(props);
   if (!product) notFound();
   const category = getCategories().find((c) => c.slug === product.category)!;
-  const related = summarise(getRelatedProducts(product));
+  const related = summarise(getRelatedProducts(product, 5));
 
   return (
     <>
-      <div className="shell pt-6 sm:pt-8">
+      <div className="shell pt-4">
         <Breadcrumbs
           items={[
             { label: "Products", href: "/products" },
@@ -55,25 +55,27 @@ export default async function ProductPage(props: Props) {
             { label: product.name },
           ]}
         />
-        <div className="grid gap-x-14 gap-y-8 py-7 lg:grid-cols-[1.1fr_1fr] lg:py-10">
+        <div className="grid gap-x-12 gap-y-6 py-4 md:grid-cols-[minmax(0,440px)_1fr] lg:py-5">
           <Gallery images={[product.image, ...product.gallery]} alt={product.imageAlt} label={product.label} />
-          <div className="lg:py-4">
+          <div>
             <h1 className="h-page">{product.name}</h1>
-            <p className="mt-3 text-lg text-muted">{product.shortDescription}</p>
-            <p className="mt-6 font-display text-2xl font-bold">
+            <p className="mt-1.5 text-muted">{product.shortDescription}</p>
+            <p className="mt-4 font-display text-xl font-bold">
               {product.price !== null ? formatPrice(product.price) : "Price on request"}
             </p>
             <p className="mt-1 text-muted">{availability[product.availability] ?? availability.ask}</p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button href={`/quote?product=${product.slug}`}>{getNavigation().quoteLabel}</Button>
-              <WhatsappButton href={productWhatsappLink(product)}>Ask on WhatsApp</WhatsappButton>
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <AddToCart product={product} withQuantity />
+              <WhatsappButton href={productWhatsappLink(product)} variant="outline">
+                Ask a question
+              </WhatsappButton>
             </div>
             <div
-              className="prose mt-9 border-t border-line pt-7"
+              className="prose mt-6 border-t border-line pt-5"
               dangerouslySetInnerHTML={{ __html: renderMarkdown(product.description) }}
             />
             {product.specifications.length > 0 && (
-              <section className="mt-9">
+              <section className="mt-6">
                 <h2 className="text-xl font-bold">Specifications</h2>
                 <dl className="mt-3 divide-y divide-line border-y border-line">
                   {product.specifications.map((s, i) => (
@@ -86,7 +88,7 @@ export default async function ProductPage(props: Props) {
               </section>
             )}
             {product.packaging.length > 0 && (
-              <section className="mt-9">
+              <section className="mt-6">
                 <h2 className="text-xl font-bold">Available packaging</h2>
                 <ul className="mt-3 flex flex-wrap gap-2">
                   {product.packaging.map((item) => (
@@ -101,9 +103,9 @@ export default async function ProductPage(props: Props) {
         </div>
       </div>
       {related.length > 0 && (
-        <section className="shell py-10 sm:py-14">
+        <section className="shell py-8">
           <SectionHeading heading="Related products" linkLabel="View all products" href="/products" />
-          <ul className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 lg:grid-cols-4">
+          <ul className={productGrid}>
             {related.map((p) => (
               <li key={p.slug}>
                 <ProductCard product={p} />

@@ -8,6 +8,7 @@ import type { Entry, Group, Repo } from "@/lib/admin/types";
 import type { Session } from "./admin-app";
 import { Editor } from "./editor";
 import { EntryList } from "./entry-list";
+import { Orders } from "./orders";
 import { Action, errorText, iconButtonClass, Notice } from "./ui";
 import { Users } from "./users";
 
@@ -20,12 +21,12 @@ type Props = {
   onSignOut: () => void;
 };
 /** `path` is null for a new item and undefined while a list is open. */
-type View = { entry: Entry | "users"; path?: string | null };
+type View = { entry: Entry | "users" | "orders"; path?: string | null };
 
 export function Workspace({ business, groups, repo, session, firstSnapshot, onSignOut }: Props) {
   const client = useMemo(() => createClient(repo, session.token), [repo, session.token]);
   const [snapshot, setSnapshot] = useState(firstSnapshot);
-  const [view, setView] = useState<View>({ entry: groups[0].entries[0] });
+  const [view, setView] = useState<View>({ entry: "orders" });
   const [dirty, setDirty] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -104,11 +105,13 @@ export function Workspace({ business, groups, repo, session, firstSnapshot, onSi
   }
 
   const { entry, path } = view;
-  const filePath = entry !== "users" && entry.type === "file" ? entry.path : path;
+  const filePath = typeof entry !== "string" && entry.type === "file" ? entry.path : path;
   const current = docs.find((d) => d.path === filePath);
 
   let content: React.ReactNode;
-  if (!snapshot) {
+  if (entry === "orders") {
+    content = <Orders token={session.token} business={business} />;
+  } else if (!snapshot) {
     content = loading || !notice ? <p className="text-muted">Loading your content</p> : <Action onClick={refresh}>Try again</Action>;
   } else if (entry === "users") {
     content = <Users key={snapshot.head} snapshot={snapshot} token={session.token} save={save} />;
@@ -144,7 +147,7 @@ export function Workspace({ business, groups, repo, session, firstSnapshot, onSi
     );
   }
 
-  const navButton = (target: Entry | "users", label: string) => (
+  const navButton = (target: View["entry"], label: string) => (
     <button
       key={label}
       type="button"
@@ -175,6 +178,7 @@ export function Workspace({ business, groups, repo, session, firstSnapshot, onSi
         <div className="px-4 pb-10 pt-4 lg:sticky lg:top-0 lg:h-dvh lg:overflow-y-auto lg:pt-7">
           <p className="hidden px-3 font-display text-lg font-extrabold lg:block">{business}</p>
           <nav aria-label="Admin" className="lg:mt-5">
+            {navButton("orders", "Orders")}
             {groups.map((group) =>
               group.entries.length === 1 && group.entries[0].label === group.label ? (
                 navButton(group.entries[0], group.label)
@@ -205,17 +209,19 @@ export function Workspace({ business, groups, repo, session, firstSnapshot, onSi
       <main className="min-w-0 px-4 py-6 sm:px-8 lg:px-12 lg:py-9">
         <div className="mx-auto max-w-4xl">
           <div className="flex items-start justify-between gap-4">
-            <h1 className="text-3xl font-bold">{entry === "users" ? "Users" : entry.label}</h1>
-            <button
-              type="button"
-              aria-label="Check for changes"
-              title="Check for changes"
-              disabled={loading || dirty}
-              onClick={refresh}
-              className={iconButtonClass}
-            >
-              <RefreshCw aria-hidden="true" className={`size-5 ${loading ? "animate-spin" : ""}`} />
-            </button>
+            <h1 className="text-3xl font-bold">{entry === "orders" ? "Orders" : entry === "users" ? "Users" : entry.label}</h1>
+            {entry !== "orders" && (
+              <button
+                type="button"
+                aria-label="Check for changes"
+                title="Check for changes"
+                disabled={loading || dirty}
+                onClick={refresh}
+                className={iconButtonClass}
+              >
+                <RefreshCw aria-hidden="true" className={`size-5 ${loading ? "animate-spin" : ""}`} />
+              </button>
+            )}
           </div>
           <div className="my-5 space-y-3 empty:hidden">
             {notice && <Notice kind={notice.kind}>{notice.text}</Notice>}

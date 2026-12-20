@@ -15,7 +15,7 @@ export default function NewsPage() {
     <>
       <PageHeader title={page.title} intro={page.intro} crumbs={[{ label: "News" }]} />
       {articles.length > 0 ? (
-        <ul className="shell grid gap-x-5 gap-y-12 pb-20 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="shell grid gap-x-5 gap-y-8 pb-20 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((a) => (
             <li key={a.slug}>
               <ArticleCard article={a} />

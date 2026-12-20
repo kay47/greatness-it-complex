@@ -25,7 +25,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHeader title={page.title} intro={page.intro} crumbs={[{ label: "About us" }]} />
-      <div className="shell grid items-center gap-x-16 gap-y-10 pb-14 sm:pb-20 lg:grid-cols-[1.15fr_1fr]">
+      <div className="shell grid items-center gap-x-16 gap-y-7 pb-9 sm:pb-12 lg:grid-cols-[1.15fr_1fr]">
         {page.image && (
           <div className="relative aspect-[2/1] overflow-hidden rounded-tile bg-tile">
             <Picture src={page.image} alt={page.imageAlt} sizes="(min-width: 1024px) 55vw, 100vw" eager />
@@ -40,18 +40,18 @@ export default function AboutPage() {
       </div>
 
       {aims.length > 0 && (
-        <div className="shell grid gap-5 pb-14 sm:pb-20 md:grid-cols-2">
+        <div className="shell grid gap-5 pb-9 sm:pb-12 md:grid-cols-2">
           {aims.map((a) => (
-            <section key={a.title} className="rounded-tile bg-navy p-8 text-white sm:p-10">
+            <section key={a.title} className="rounded-tile bg-navy p-6 text-white">
               <h2 className="text-2xl font-bold">{a.title}</h2>
-              <p className="mt-3 text-lg text-white/85">{a.text}</p>
+              <p className="mt-3 text-white/85">{a.text}</p>
             </section>
           ))}
         </div>
       )}
 
       {page.values.length > 0 && (
-        <section className="shell pb-14 sm:pb-20">
+        <section className="shell pb-9 sm:pb-12">
           <SectionHeading heading={page.valuesHeading} />
           <ul className="grid gap-x-10 gap-y-7 sm:grid-cols-2 lg:grid-cols-3">
             {page.values.map((v, i) => (
@@ -65,7 +65,7 @@ export default function AboutPage() {
       )}
 
       {page.capabilities.length > 0 && (
-        <section className="shell pb-14 sm:pb-20">
+        <section className="shell pb-9 sm:pb-12">
           <SectionHeading heading={page.capabilitiesHeading} />
           <ul className="grid border-t border-line md:grid-cols-2 md:gap-x-12">
             {page.capabilities.map((c, i) => (
@@ -84,11 +84,11 @@ export default function AboutPage() {
       )}
 
       {(page.why || audiences.length > 0) && (
-        <div className="shell grid gap-x-16 gap-y-10 lg:grid-cols-2">
+        <div className="shell grid gap-x-16 gap-y-7 lg:grid-cols-2">
           {page.why && (
             <section>
               <h2 className="h-section">{page.whyHeading}</h2>
-              <p className="mt-4 max-w-lg text-lg text-muted">{page.why}</p>
+              <p className="mt-4 max-w-lg text-muted">{page.why}</p>
             </section>
           )}
           {audiences.length > 0 && (

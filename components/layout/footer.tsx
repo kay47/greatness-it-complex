@@ -10,7 +10,7 @@ function Column({ title, children }: { title: string; children: React.ReactNode 
   return (
     <div>
       <h2 className="font-display text-base font-bold tracking-normal">{title}</h2>
-      <ul className="mt-3 text-white/80 [&_a]:inline-block [&_a]:py-1.5 [&_a:hover]:text-white [&_a:hover]:underline">
+      <ul className="mt-3 text-white/80 [&_a]:inline-block text-sm [&_a]:py-1.5 [&_a:hover]:text-white [&_a:hover]:underline">
         {children}
       </ul>
     </div>
@@ -27,15 +27,15 @@ export function Footer() {
   return (
     <footer className="pb-24 pt-6 sm:pb-8">
       <div className="px-2 sm:px-4">
-        <div className="mx-auto max-w-[1440px] rounded-tile bg-navy-deep px-5 py-12 text-white sm:px-10 lg:py-16">
-          <div className="grid gap-10 sm:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
+        <div className="mx-auto max-w-[1260px] rounded-tile bg-navy-deep px-5 py-8 text-white sm:px-8 lg:py-10">
+          <div className="grid gap-7 sm:grid-cols-3 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr]">
             <div className="sm:col-span-3 lg:col-span-1">
               {general.logoLight ? (
-                <Image src={general.logoLight} alt={general.businessName} width={1180} height={716} className="h-32 w-auto" />
+                <Image src={general.logoLight} alt={general.businessName} width={1180} height={716} className="h-20 w-auto" />
               ) : (
                 <p className="font-display text-2xl font-extrabold">{general.businessName}</p>
               )}
-              <p className="mt-5 max-w-sm text-white/80">{general.description}</p>
+              <p className="mt-4 max-w-sm text-sm text-white/80">{general.description}</p>
               <SocialLinks links={getSocialLinks()} className="mt-5" />
             </div>
             <Column title="Quick links">

@@ -19,7 +19,7 @@ export default function QuotePage() {
   return (
     <>
       <PageHeader title={page.title} intro={page.intro} crumbs={[{ label: page.title }]} />
-      <div className="shell grid gap-x-16 gap-y-12 pb-16 lg:grid-cols-[1fr_320px]">
+      <div className="shell grid gap-x-16 gap-y-8 pb-16 lg:grid-cols-[1fr_320px]">
         <QuoteForm
           business={getGeneral().businessName}
           endpoint={forms.quoteEndpoint}

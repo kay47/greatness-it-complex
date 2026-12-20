@@ -9,7 +9,7 @@ These terms apply to your use of this website.
 
 ## Products and prices
 
-This website shows the kinds of products we sell. It is not an online checkout. Models, prices and availability are confirmed when we reply to your request.
+This website shows the kinds of products we sell. Sending an order is a request to buy, and no payment is taken on this website. Models, prices and availability are confirmed when we reply to you.
 
 ## Pictures
 

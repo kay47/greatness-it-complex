@@ -17,4 +17,6 @@ Agreed on 20 December 2026.
 
 **Constraints.** Static pages only. No backend, database or cart.
 
+**Cart and orders.** Added at the owner's request on 20 December 2026. Checkout opens WhatsApp, and orders are kept in Netlify Blobs because the repository is public. The layout was made more compact at the same time: 15px root size, 1220px page width, filters beside the product grid.
+
 **Admin page.** Added at the owner's request on 20 December 2026. `/admin` is a static page that edits the same repository files as Pages CMS through the GitHub API, with forms generated from `.pages.yml`.

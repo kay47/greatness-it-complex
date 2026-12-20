@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
+import { CartLink } from "@/components/cart/cart-link";
 import { buttonClass } from "@/components/ui/button";
 import { WhatsappIcon } from "@/components/ui/icons";
 import { Picture } from "@/components/ui/picture";
@@ -47,14 +48,14 @@ export function Header({ businessName, logoMark, menu, quoteLabel, whatsapp, cat
       onMouseLeave={() => setMegaOpen(false)}
       onKeyDown={(e) => e.key === "Escape" && setMegaOpen(false)}
     >
-      <div className="shell flex h-[72px] items-center gap-3">
+      <div className="shell flex h-[60px] items-center gap-1.5 sm:gap-2.5">
         <Link href="/" aria-label={`${businessName}, home`} className="mr-auto flex items-center gap-2 nav:mr-6">
           {logoMark && (
-            <Image src={logoMark} alt="" width={425} height={330} loading="eager" className="h-11 w-auto sm:h-12" />
+            <Image src={logoMark} alt="" width={425} height={330} loading="eager" className="h-9 w-auto sm:h-10" />
           )}
           <span className="font-display leading-none text-navy">
-            <span className="block text-lg font-extrabold uppercase tracking-tight sm:text-xl">{first}</span>
-            <span className="mt-0.5 block text-[0.8rem] font-bold uppercase sm:text-sm">{rest.join(" ")}</span>
+            <span className="block text-base font-extrabold uppercase tracking-tight sm:text-lg">{first}</span>
+            <span className="mt-0.5 block text-[0.7rem] font-bold uppercase sm:text-xs">{rest.join(" ")}</span>
           </span>
         </Link>
 
@@ -72,7 +73,7 @@ export function Header({ businessName, logoMark, menu, quoteLabel, whatsapp, cat
                     href={item.href}
                     aria-current={isCurrent(item.href) ? "page" : undefined}
                     onClick={() => setMegaOpen(false)}
-                    className={`rounded-full py-2.5 pl-3 text-[0.95rem] font-medium hover:text-blue aria-[current=page]:font-bold aria-[current=page]:text-navy ${hasMega ? "pr-1" : "pr-3"}`}
+                    className={`rounded-full py-2.5 pl-3 text-sm font-medium hover:text-blue aria-[current=page]:font-bold aria-[current=page]:text-navy ${hasMega ? "pr-1" : "pr-3"}`}
                   >
                     {item.label}
                   </Link>
@@ -108,8 +109,9 @@ export function Header({ businessName, logoMark, menu, quoteLabel, whatsapp, cat
             <WhatsappIcon className="size-[22px]" />
           </a>
         )}
+        <CartLink className={iconButton} />
         <div className="hidden sm:block">
-          <Link href="/quote" className={buttonClass("primary", "whitespace-nowrap text-[0.95rem]")}>
+          <Link href="/quote" className={buttonClass("primary", "whitespace-nowrap px-4 text-sm")}>
             {quoteLabel}
           </Link>
         </div>
@@ -123,7 +125,7 @@ export function Header({ businessName, logoMark, menu, quoteLabel, whatsapp, cat
         hidden={!megaOpen}
         className="absolute inset-x-0 top-full border-y border-line bg-white shadow-xl shadow-navy-deep/10"
       >
-        <ul className="shell grid grid-cols-3 gap-5 py-7">
+        <ul className="shell grid grid-cols-3 gap-4 py-5">
           {categories.slice(0, 6).map((c) => (
             <li key={c.slug}>
               <Link
@@ -131,7 +133,7 @@ export function Header({ businessName, logoMark, menu, quoteLabel, whatsapp, cat
                 onClick={() => setMegaOpen(false)}
                 className="group flex items-center gap-4 rounded-tile p-2 hover:bg-tile"
               >
-                <span className="relative block h-24 w-32 shrink-0 overflow-hidden rounded-field bg-tile">
+                <span className="relative block h-16 w-24 shrink-0 overflow-hidden rounded-field bg-tile">
                   <Picture src={c.image} alt="" sizes="128px" />
                 </span>
                 <span>
@@ -151,7 +153,7 @@ export function Header({ businessName, logoMark, menu, quoteLabel, whatsapp, cat
         className="m-0 ml-auto h-dvh max-h-none w-[min(100%,400px)] max-w-none bg-white"
       >
         <div className="flex min-h-full flex-col px-5 pb-8">
-          <div className="flex h-[72px] items-center justify-between">
+          <div className="flex h-[60px] items-center justify-between">
             <span className="font-display text-lg font-bold">Menu</span>
             <button type="button" aria-label="Close menu" className={iconButton} onClick={closeMenu}>
               <X aria-hidden="true" className="size-6" />
@@ -165,7 +167,7 @@ export function Header({ businessName, logoMark, menu, quoteLabel, whatsapp, cat
                     href={item.href}
                     onClick={closeMenu}
                     aria-current={isCurrent(item.href) ? "page" : undefined}
-                    className="block py-3.5 font-display text-xl font-semibold aria-[current=page]:text-blue"
+                    className="block py-2.5 font-display text-lg font-semibold aria-[current=page]:text-blue"
                   >
                     {item.label}
                   </Link>

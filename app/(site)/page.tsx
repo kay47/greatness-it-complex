@@ -8,7 +8,7 @@ export default function HomePage() {
   return (
     <>
       {slides.length > 0 ? <Hero slides={slides} /> : <h1 className="sr-only">Home</h1>}
-      <div className="pt-12 sm:pt-16">
+      <div className="pt-8 sm:pt-10">
         {getSections().map((section, i) => {
           const render = homeSections[section.type];
           return <Fragment key={i}>{render?.(section)}</Fragment>;

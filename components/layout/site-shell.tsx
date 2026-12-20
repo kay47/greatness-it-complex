@@ -46,9 +46,9 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with us on WhatsApp"
-          className="fixed bottom-4 right-4 z-30 grid size-14 place-items-center rounded-full bg-whatsapp text-white shadow-lg shadow-navy-deep/25 hover:bg-[#0b6437] sm:bottom-6 sm:right-6"
+          className="fixed bottom-4 right-4 z-30 grid size-12 [body:has(#cart)_&]:hidden place-items-center rounded-full bg-whatsapp text-white shadow-lg shadow-navy-deep/25 hover:bg-[#0b6437] sm:bottom-6 sm:right-6"
         >
-          <WhatsappIcon className="size-7" />
+          <WhatsappIcon className="size-6" />
         </a>
       )}
       <JsonLd data={organizationJsonLd()} />

@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { CategoryCard } from "@/components/categories/category-card";
+import { CategoryCard, categoryGrid } from "@/components/categories/category-card";
 import { Catalogue } from "@/components/products/catalogue";
 import { WhatsappButton } from "@/components/ui/button";
 import { Breadcrumbs } from "@/components/ui/page-header";
@@ -33,16 +33,16 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
-      <header className="shell pt-6 sm:pt-8">
+      <header className="shell pt-4">
         <Breadcrumbs items={[{ label: "Categories", href: "/categories" }, { label: category.name }]} />
-        <div className="mb-10 mt-6 grid overflow-hidden rounded-tile bg-tile md:grid-cols-2 sm:mb-12">
-          <div className="flex flex-col items-start justify-center p-6 sm:p-10 lg:p-14">
+        <div className="mb-5 mt-2 grid grid-cols-[1fr_38%] overflow-hidden rounded-tile bg-tile">
+          <div className="flex flex-col items-start justify-center p-5 sm:px-8 sm:py-6">
             <h1 className="h-page">{category.name}</h1>
-            <p className="mb-7 mt-4 max-w-md text-lg text-muted">{category.description}</p>
+            <p className="mb-4 mt-1.5 max-w-lg text-muted">{category.description}</p>
             <WhatsappButton href={whatsapp}>Ask what is available</WhatsappButton>
           </div>
-          <div className="relative order-first aspect-[4/3] md:order-none md:aspect-auto md:min-h-[400px]">
-            <Picture src={category.image} alt={category.imageAlt} sizes="(min-width: 768px) 50vw, 100vw" eager />
+          <div className="relative my-3 mr-3 min-h-[130px] sm:my-4 sm:mr-8">
+            <Picture src={category.image} alt={category.imageAlt} sizes="(min-width: 768px) 420px, 40vw" eager className="object-contain object-right" />
           </div>
         </div>
       </header>
@@ -50,7 +50,7 @@ export default async function CategoryPage({ params }: Props) {
       {related.length > 0 && (
         <section className="shell pb-14">
           <SectionHeading heading="Other categories" />
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">
+          <ul className={categoryGrid}>
             {related.map((c) => (
               <li key={c.slug}>
                 <CategoryCard category={c} />
