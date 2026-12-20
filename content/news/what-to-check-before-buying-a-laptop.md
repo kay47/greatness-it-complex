@@ -1,15 +1,15 @@
 ---
-title: "What to check before you buy a laptop"
+title: What to check before you buy a laptop
 slug: what-to-check-before-buying-a-laptop
-date: "2026-12-20"
+date: 2026-12-20
 category: Buying advice
 author: Greatness IT Complex
-image: /media/products/2-in-1-laptop-trio.webp
-imageAlt: "Three convertible laptops side by side"
-summary: "Start with what you will use it for. Then compare memory, storage, screen and battery."
+image: /media/news/1c946b95fe694a127fd70edcb50794e0-d4f4e4.webp
+imageAlt: Three convertible laptops side by side
+summary: Start with what you will use it for. Then compare memory, storage, screen and battery.
 visible: true
-seoTitle: ""
-seoDescription: ""
+seoTitle: ''
+seoDescription: ''
 ---
 
 A laptop that suits one person can be wrong for another. Start with the work, then look at the numbers.
