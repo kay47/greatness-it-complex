@@ -180,7 +180,7 @@ content:
         fields:
           - name: slides
             label: Slides
-            description: Drag to change the order.
+            description: They are shown in this order.
             type: object
             list:
               max: 6
@@ -235,7 +235,7 @@ content:
         fields:
           - name: sections
             label: Sections
-            description: Drag to change the order of the homepage. Turn a section off to hide it.
+            description: The homepage follows this order. Turn a section off to hide it.
             type: object
             list:
               collapsible: { collapsed: true, summary: "{index}. {type}" }

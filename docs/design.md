@@ -15,4 +15,6 @@ Agreed on 20 December 2026.
 
 **Look.** Layout logic from telefonika.com: announcement bar, large hero, promotional mosaic, clean product grid and a large dark footer. The identity comes from the flyer: logo navy, its blue, the orange ring around the hero photo, and the logo's scattered pixels as the one decorative device. Headings use Montserrat to match the logo.
 
-**Constraints.** Static pages only. No backend, database, login, cart or second CMS.
+**Constraints.** Static pages only. No backend, database or cart.
+
+**Admin page.** Added at the owner's request on 20 December 2026. `/admin` is a static page that edits the same repository files as Pages CMS through the GitHub API, with forms generated from `.pages.yml`.
