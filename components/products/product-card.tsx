@@ -3,7 +3,7 @@ import { AddToCart } from "@/components/cart/add-to-cart";
 import { buttonClass } from "@/components/ui/button";
 import { Picture } from "@/components/ui/picture";
 import { formatRange } from "@/lib/format";
-import { needsChoice, priceRange } from "@/lib/options";
+import { conditionLabel, needsChoice, priceRange } from "@/lib/options";
 import type { ProductSummary } from "@/lib/types";
 
 /** The grid that product cards sit in, outside the catalogue. */
@@ -25,6 +25,7 @@ export function ProductCard({ product: p }: { product: ProductSummary }) {
           {p.name}
         </Link>
       </h3>
+      {conditionLabel(p.condition) && <p className="text-sm text-muted">{conditionLabel(p.condition)}</p>}
       <p className="text-sm font-semibold">{formatRange(priceRange(p))}</p>
       {p.colours.length > 0 && (
         <ul aria-label="Colours" className="mt-1.5 flex justify-center gap-1.5">

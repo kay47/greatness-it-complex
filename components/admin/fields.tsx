@@ -126,6 +126,7 @@ function Single({ field, value, at, context, onChange }: ControlProps) {
     return (
       <select {...common} value={text} onChange={(e) => onChange(e.target.value)}>
         {!choices.some((c) => c.value === text) && <option value={text}>{text ? `${text} (no longer exists)` : "Choose one"}</option>}
+        {text && !field.required && field.default === undefined && <option value="">None</option>}
         {choices.map((c) => (
           <option key={c.value} value={c.value}>
             {c.label}

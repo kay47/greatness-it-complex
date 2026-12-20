@@ -3,8 +3,10 @@ import { ProductCard } from "@/components/products/product-card";
 import { ProductDetail } from "@/components/products/product-detail";
 import { JsonLd } from "@/components/ui/json-ld";
 import { Breadcrumbs } from "@/components/ui/page-header";
+import { ReviewCard } from "@/components/ui/review-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getCategories } from "@/lib/categories";
+import { getTestimonials } from "@/lib/content";
 import { renderMarkdown } from "@/lib/markdown";
 import { getProducts, getRelatedProducts, productWhatsappLink, summarise } from "@/lib/products";
 import { pageMetadata, productJsonLd } from "@/lib/seo";
@@ -33,6 +35,7 @@ export default async function ProductPage(props: Props) {
   const product = await find(props);
   if (!product) notFound();
   const category = getCategories().find((c) => c.slug === product.category)!;
+  const reviews = getTestimonials().filter((t) => t.product === product.slug);
   const related = summarise(getRelatedProducts(product));
 
   return (
@@ -52,6 +55,18 @@ export default async function ProductPage(props: Props) {
           }
         />
       </div>
+      {reviews.length > 0 && (
+        <section className="shell pt-12">
+          <SectionHeading heading="Customer reviews" />
+          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {reviews.map((r) => (
+              <li key={r.slug}>
+                <ReviewCard review={r} />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {related.length > 0 && (
         <section className="shell pb-6 pt-12">
           <SectionHeading heading="You may also like" linkLabel="View all products" href="/products" />

@@ -22,6 +22,7 @@ import { ProductCard, productGrid } from "@/components/products/product-card";
 import { Button, WhatsappButton } from "@/components/ui/button";
 import { SocialLinks } from "@/components/ui/icons";
 import { Picture } from "@/components/ui/picture";
+import { ReviewCard } from "@/components/ui/review-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { getCategoriesWithCounts } from "@/lib/categories";
 import {
@@ -235,20 +236,7 @@ function Testimonials(section: Section) {
       <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {testimonials.map((t) => (
           <li key={t.slug} data-reveal="">
-            <figure className="flex h-full flex-col justify-between gap-6 rounded-tile bg-tile p-7">
-              <blockquote className="text-lg">“{t.quote}”</blockquote>
-              <figcaption className="flex items-center gap-3">
-                {t.image && (
-                  <span className="relative size-12 shrink-0 overflow-hidden rounded-full">
-                    <Picture src={t.image} alt="" sizes="48px" />
-                  </span>
-                )}
-                <span>
-                  <span className="block font-semibold">{t.name}</span>
-                  {t.company && <span className="block text-sm text-muted">{t.company}</span>}
-                </span>
-              </figcaption>
-            </figure>
+            <ReviewCard review={t} />
           </li>
         ))}
       </ul>

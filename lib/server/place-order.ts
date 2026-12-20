@@ -11,6 +11,7 @@ export type Sellable = {
   versions: Version[];
   colours: Colour[];
   availability: Availability;
+  condition?: string;
 };
 
 export class OrderError extends Error {}
@@ -26,7 +27,13 @@ export async function placeOrder(body: unknown, products: Sellable[]): Promise<O
     const product = products.find((p) => p.slug === line.slug);
     const choice = product && resolveChoice(product, line);
     if (!choice) throw new OrderError("Something in your cart is no longer sold. Refresh the page and try again.");
-    const item = { ...line, name: product.name, price: choice.price, ...(choice.sku && { sku: choice.sku }) };
+    const item = {
+      ...line,
+      name: product.name,
+      price: choice.price,
+      ...(choice.sku && { sku: choice.sku }),
+      ...(product.condition && { condition: product.condition }),
+    };
     if (choice.soldOut) throw new OrderError(`${itemName(item)} is out of stock. Remove it to continue.`);
     return item;
   });

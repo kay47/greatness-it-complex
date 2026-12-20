@@ -292,12 +292,18 @@ export const getTestimonials = () =>
     name: "",
     company: "",
     quote: "",
+    rating: null,
+    product: "",
     image: "",
     order: 99,
     visible: false,
   })
     .filter((t) => t.name && t.quote)
-    .map((t) => ({ ...t, image: optionalImage(t.image) }))
+    .map((t) => ({
+      ...t,
+      rating: typeof t.rating === "number" && t.rating >= 1 ? Math.min(5, Math.round(t.rating)) : null,
+      image: optionalImage(t.image),
+    }))
     .sort((a, b) => a.order - b.order);
 
 export const getArticles = () =>

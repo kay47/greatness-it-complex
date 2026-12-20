@@ -65,6 +65,7 @@ export function organizationJsonLd() {
   };
 }
 
+const CONDITION = { new: "NewCondition", "uk-used": "UsedCondition", refurbished: "RefurbishedCondition" } as const;
 const STOCK = { "in-stock": "InStock", "out-of-stock": "OutOfStock", "pre-order": "PreOrder" } as const;
 
 export function productJsonLd(p: Product, categoryName: string) {
@@ -80,6 +81,7 @@ export function productJsonLd(p: Product, categoryName: string) {
     url,
     // An offer is only published when the owner has entered a real price.
     ...(p.sku && { sku: p.sku }),
+    ...(p.condition && CONDITION[p.condition] && { itemCondition: "https://schema.org/" + CONDITION[p.condition] }),
     ...(range && {
       offers: {
         ...(range.from === range.to

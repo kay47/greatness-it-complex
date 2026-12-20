@@ -5,7 +5,7 @@ import { RefreshCw, Trash2 } from "lucide-react";
 import { WhatsappIcon } from "@/components/ui/icons";
 import { formatPrice } from "@/lib/format";
 import { itemName, lineKey, type Order, ORDER_STATUSES, type OrderStatus, orderTotal } from "@/lib/orders";
-import { whatsappLink } from "@/lib/whatsapp";
+import { messages, whatsappLink } from "@/lib/whatsapp";
 import { errorText, iconButtonClass, inputClass, Notice } from "./ui";
 
 const CHECK_EVERY = 60_000;
@@ -115,6 +115,7 @@ export function Orders({ token, business }: { token: string; business: string })
         {shown.map((o) => {
           const { total, unpriced } = orderTotal(o.items);
           const reply = whatsappLink(o.phone, `Hello ${o.name}, this is ${business} about your order ${o.id}.`);
+          const askForReview = o.status === "Completed" && whatsappLink(o.phone, messages.review(business, o.name));
           return (
             <li key={o.id} className="rounded-tile bg-white p-5">
               <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
@@ -163,6 +164,11 @@ export function Orders({ token, business }: { token: string; business: string })
                 {reply && (
                   <a href={reply} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 py-2 text-whatsapp hover:underline">
                     <WhatsappIcon /> WhatsApp
+                  </a>
+                )}
+                {askForReview && (
+                  <a href={askForReview} target="_blank" rel="noopener noreferrer" className="py-2 hover:underline">
+                    Ask for a review
                   </a>
                 )}
                 <button type="button" aria-label={`Delete order ${o.id}`} onClick={() => remove(o)} className={`${iconButtonClass} ml-auto text-muted`}>

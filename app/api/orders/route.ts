@@ -19,6 +19,7 @@ function sellable(): Sellable[] {
     versions: [],
     colours: [],
     availability: "ask",
+    condition: "",
     visible: false,
   })
     .filter((p) => p.name && categories.has(p.category))

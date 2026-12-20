@@ -1,12 +1,12 @@
 // Rules shared by the cart page, the server and the admin.
 
-import { type Choice, choiceLabel } from "./options.ts";
+import { type Choice, choiceLabel, conditionLabel } from "./options.ts";
 
 export const ORDER_STATUSES = ["New", "Confirmed", "Completed", "Cancelled"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 export type OrderLine = Choice & { slug: string; quantity: number };
 /** `price` is null when the shop confirms it in the reply. */
-export type OrderItem = OrderLine & { name: string; price: number | null; sku?: string };
+export type OrderItem = OrderLine & { name: string; price: number | null; sku?: string; condition?: string };
 export type Customer = {
   name: string;
   phone: string;
@@ -61,8 +61,11 @@ export function readLines(raw: unknown): OrderLine[] {
 /** The same product in another size or colour is another line. */
 export const lineKey = (l: Choice & { slug: string }) => JSON.stringify([l.slug, l.version ?? "", l.colour ?? ""]);
 
-/** Such as "iPhone Pro (256GB, Black)". */
-export const itemName = (i: Choice & { name: string }) => i.name + (choiceLabel(i) ? ` (${choiceLabel(i)})` : "");
+/** Such as "iPhone Pro (UK used, 256GB, Black)". */
+export const itemName = (i: Choice & { name: string; condition?: string }) => {
+  const details = [conditionLabel(i.condition), choiceLabel(i)].filter(Boolean).join(", ");
+  return i.name + (details ? ` (${details})` : "");
+};
 
 /** The total of priced items, and whether some prices are still to be confirmed. */
 export const orderTotal = (items: Pick<OrderItem, "price" | "quantity">[]) => ({

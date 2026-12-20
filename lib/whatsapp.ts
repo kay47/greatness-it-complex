@@ -19,5 +19,7 @@ export const messages = {
   bulk: (business: string) => `Hello ${business}, I would like a wholesale price.\n\nItems and quantities: `,
   service: (business: string, service: string) =>
     `Hello ${business}, I need help with ${service}.\n\nDevice model: \nWhat is happening: `,
+  review: (business: string, customer: string) =>
+    `Hello ${customer}, thank you for buying from ${business}. How is everything working? If you have a minute, please reply with a short review and a rating from 1 to 5 stars. May we show your reply and your first name on our website?`,
   quote: (business: string) => `Hello ${business}, I would like a quotation.\n\nProduct: \nQuantity: `,
 };

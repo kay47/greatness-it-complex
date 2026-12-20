@@ -7,7 +7,7 @@ import { WhatsappIcon } from "@/components/ui/icons";
 import { Picture } from "@/components/ui/picture";
 import { clearCart, setQuantity, useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
-import { choiceLabel, resolveChoice } from "@/lib/options";
+import { choiceLabel, conditionLabel, resolveChoice } from "@/lib/options";
 import { type Customer, lineKey, type Order, orderMessage, orderTotal, readCustomer, validateCustomer } from "@/lib/orders";
 import type { ProductSummary } from "@/lib/types";
 import { whatsappLink } from "@/lib/whatsapp";
@@ -39,7 +39,8 @@ export function CartView({ products, business, whatsapp, address }: Props) {
     const choice = product && resolveChoice(product, line);
     if (!choice) return [];
     const colourImage = product.colours.find((c) => c.name === line.colour)?.image;
-    return [{ ...line, ...choice, name: product.name, image: colourImage || product.image, key: lineKey(line) }];
+    const details = [conditionLabel(product.condition), choiceLabel(line)].filter(Boolean).join(", ");
+    return [{ ...line, ...choice, name: product.name, condition: product.condition, details, image: colourImage || product.image, key: lineKey(line) }];
   });
   // Added before the shop changed the product's sizes or colours, or stopped selling it.
   const outdated = cart
@@ -176,7 +177,7 @@ export function CartView({ products, business, whatsapp, address }: Props) {
       return;
     }
     setBusy(true);
-    const lines = items.map(({ slug, version, colour, name, price, quantity }) => ({ slug, version, colour, name, price, quantity }));
+    const lines = items.map(({ slug, version, colour, name, condition, price, quantity }) => ({ slug, version, colour, name, condition, price, quantity }));
     try {
       const response = await fetch("/api/orders", {
         method: "POST",
@@ -231,7 +232,7 @@ export function CartView({ products, business, whatsapp, address }: Props) {
                       {item.name}
                     </Link>
                   </h2>
-                  {choiceLabel(item) && <p className="text-sm">{choiceLabel(item)}</p>}
+                  {item.details && <p className="text-sm">{item.details}</p>}
                   <p className="text-sm text-muted">{item.price === null ? "Price confirmed on WhatsApp" : formatPrice(item.price)}</p>
                   {item.soldOut && <p className="text-sm font-medium text-[#b42318]">Out of stock</p>}
                 </div>

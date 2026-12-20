@@ -51,6 +51,7 @@ Open a product in `/admin` or Pages CMS.
 - **Price** is what customers see. Leave it empty to show "Price on request".
 - **Sizes** are for products sold in more than one, such as 256GB and 512GB. Each can have its own price and SKU. One without a price uses the main price. The product list then shows the range.
 - **Colours** appear as dots. Give a colour its own picture and it shows when a customer picks it.
+- **Condition** is New, UK used or Refurbished. It shows on the product, in the cart and in the order, and customers can filter by it once products have different ones. Leave it empty to show nothing.
 - Untick **In stock** on a size or colour to show it crossed out.
 
 ## Orders
@@ -62,6 +63,12 @@ Customers add products to the cart, give their name and phone number, and press 
 - **Prices** are read from `content/products` when the order arrives, so they cannot be changed in the browser. A product without a price is ordered as "price to be confirmed".
 - **If saving fails**, WhatsApp still opens with the whole order, and the customer is told that the shop only sees it if they send the message.
 - **Another host.** Saving needs Netlify. On any other host, change `lib/server/order-store.ts`.
+
+## Customer reviews
+
+Add one under **Customer reviews** in `/admin` or Pages CMS. It shows on the homepage, and also on the product's page if you choose the product. With no reviews, the section is hidden.
+
+To collect them, set an order to **Completed** and press **Ask for a review**. WhatsApp opens with a message that also asks permission to publish the reply. Only publish real reviews from customers who agreed.
 
 ## The admin page
 

@@ -97,6 +97,15 @@ content:
             - { value: in-stock, label: In stock }
             - { value: out-of-stock, label: Out of stock }
             - { value: pre-order, label: Pre-order }
+      - name: condition
+        label: Condition
+        description: Optional. Customers see it on the product, in their cart and in their order.
+        type: select
+        options:
+          values:
+            - { value: new, label: New }
+            - { value: uk-used, label: UK used }
+            - { value: refurbished, label: Refurbished }
       - name: sku
         label: SKU
         description: Optional. Your own stock code.
@@ -298,7 +307,7 @@ content:
                     - { value: features, label: Feature cards }
                     - { value: services, label: Services }
                     - { value: audiences, label: Who we serve }
-                    - { value: testimonials, label: Testimonials }
+                    - { value: testimonials, label: Customer reviews }
                     - { value: news, label: News }
                     - { value: newsletter, label: Newsletter or social pages }
                     - { value: visit, label: Visit the shop }
@@ -565,19 +574,29 @@ content:
 
   # ---------------------------------------------------------------- 7
   - name: testimonials
-    label: Testimonials
+    label: Customer reviews
     type: collection
     icon: QuoteUp
     path: content/testimonials
     format: json
     filename: "{fields.name}.json"
     exclude: [.gitkeep]
-    create: { label: Add a testimonial }
-    view: { fields: [name, company, order, visible], primary: name, default: { sort: order, order: asc } }
+    create: { label: Add a review }
+    view: { fields: [name, rating, product, order, visible], primary: name, default: { sort: order, order: asc } }
     fields:
       - { name: name, label: Customer name, type: string, required: true }
       - { name: company, label: Company or organisation, type: string }
       - { name: quote, label: What they said, description: Only use words the customer has agreed to share., type: text, required: true }
+      - name: rating
+        label: Stars
+        description: Optional. From 1 to 5, as the customer gave it.
+        type: number
+        options: { min: 1, max: 5 }
+      - name: product
+        label: Product they bought
+        description: Optional. The review also shows on that product's page.
+        type: reference
+        options: { collection: products, value: "{fields.slug}", label: "{fields.name}", search: name }
       - { name: image, label: Photo, description: Optional., type: image, options: { path: testimonials } }
       - { name: order, label: Display order, description: Lower numbers come first., type: number, default: 10 }
       - { name: visible, component: visible }

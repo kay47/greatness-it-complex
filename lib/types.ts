@@ -1,4 +1,4 @@
-import type { Colour, Version } from "./options";
+import type { Colour, Condition, Version } from "./options";
 
 export type Link = { label: string; href: string; visible?: boolean };
 
@@ -116,6 +116,7 @@ export type Product = {
   versions: Version[];
   colours: Colour[];
   availability: Availability;
+  condition: Condition | "";
   label: string;
   featured: boolean;
   visible: boolean;
@@ -125,7 +126,7 @@ export type Product = {
 /** The part of a product that is sent to the browser for cards and filtering. */
 export type ProductSummary = Pick<
   Product,
-  "name" | "slug" | "category" | "productType" | "shortDescription" | "image" | "imageAlt" | "price" | "sku" | "versions" | "colours" | "availability" | "label" | "featured"
+  "name" | "slug" | "category" | "productType" | "shortDescription" | "image" | "imageAlt" | "price" | "sku" | "versions" | "colours" | "availability" | "condition" | "label" | "featured"
 > & { categoryName: string };
 
 /* ---------- Services, testimonials, news ---------- */
@@ -145,6 +146,10 @@ export type Testimonial = {
   name: string;
   company: string;
   quote: string;
+  /** 1 to 5 stars, or null when the customer gave none. */
+  rating: number | null;
+  /** The slug of the product they bought, or "". */
+  product: string;
   image: string;
   order: number;
   visible: boolean;

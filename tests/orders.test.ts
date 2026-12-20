@@ -89,10 +89,14 @@ test("orders use the shop's prices and are stored, updated and listed", async ()
   const { listOrders, orderStore } = await import("../lib/server/order-store.ts");
   const products = [
     { ...none, slug: "a", name: "iPhone", price: 100, availability: "in-stock" as const },
+    { ...none, slug: "u", name: "iPhone", price: 60, availability: "in-stock" as const, condition: "uk-used" },
     { ...none, slug: "b", name: "Old phone", price: 5, availability: "out-of-stock" as const },
   ];
   const order = await placeOrder({ customer, items: [{ slug: "a", quantity: 2, price: 1, name: "Cheap" }] }, products);
   assert.deepEqual(order.items, [{ slug: "a", name: "iPhone", price: 100, quantity: 2 }]);
+  const used = await placeOrder({ customer, items: [{ slug: "u", quantity: 1, condition: "new" }] }, products);
+  assert.match(orderMessage("Shop", used, String), /1 x iPhone \(UK used\): 60/);
+  await orderStore().remove(used.id);
   await assert.rejects(placeOrder({ customer, items: [{ slug: "b", quantity: 1 }] }, products), /out of stock/);
   await assert.rejects(placeOrder({ customer, items: [{ slug: "zzz", quantity: 1 }] }, products), /no longer sold/);
   await assert.rejects(placeOrder({ customer, items: [] }, products), /empty/);

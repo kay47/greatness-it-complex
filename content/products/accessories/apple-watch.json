@@ -5,6 +5,7 @@
   "productType": "Smartwatch",
   "price": 2500,
   "availability": "in-stock",
+  "condition": "",
   "sku": "",
   "versionLabel": "Storage",
   "versions": [

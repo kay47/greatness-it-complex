@@ -26,6 +26,7 @@ export function getProducts(): Product[] {
     versions: [],
     colours: [],
     availability: "ask",
+    condition: "",
     label: "",
     featured: false,
     visible: false,
@@ -66,6 +67,7 @@ export function summarise(products: Product[]): ProductSummary[] {
     versions: p.versions,
     colours: p.colours,
     availability: p.availability,
+    condition: p.condition,
     label: p.label,
     featured: p.featured,
   }));

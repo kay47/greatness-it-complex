@@ -7,6 +7,12 @@ export type Choice = { version?: string; colour?: string };
 export type Priced = { price: number | null; versions: Version[] };
 type Sold = Priced & { sku: string; colours: Colour[]; availability: string };
 
+export const CONDITIONS = { new: "New", "uk-used": "UK used", refurbished: "Refurbished" } as const;
+export type Condition = keyof typeof CONDITIONS;
+/** "" when the shop has not said, so nothing is shown. */
+export const conditionLabel = (value: unknown): string =>
+  typeof value === "string" && Object.hasOwn(CONDITIONS, value) ? CONDITIONS[value as Condition] : "";
+
 const text = (value: unknown) => (typeof value === "string" ? value.trim() : "");
 export const readPrice = (value: unknown) => (typeof value === "number" && value > 0 ? value : null);
 

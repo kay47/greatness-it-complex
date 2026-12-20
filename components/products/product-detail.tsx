@@ -6,7 +6,7 @@ import { AddToCart } from "@/components/cart/add-to-cart";
 import { WhatsappIcon } from "@/components/ui/icons";
 import { Picture } from "@/components/ui/picture";
 import { formatPrice, formatRange } from "@/lib/format";
-import { priceRange, resolveChoice } from "@/lib/options";
+import { conditionLabel, priceRange, resolveChoice } from "@/lib/options";
 import type { Product } from "@/lib/types";
 
 const availability = {
@@ -90,6 +90,11 @@ export function ProductDetail({ product, breadcrumbs, descriptionHtml, whatsapp 
         <p aria-live="polite" className="mt-1.5 text-2xl font-semibold">
           {price !== null ? formatPrice(price) : formatRange(result ? null : priceRange(product))}
         </p>
+        {conditionLabel(product.condition) && (
+          <p className="mt-1.5 text-sm text-muted">
+            Condition <span className="ml-1.5 font-medium text-ink">{conditionLabel(product.condition)}</span>
+          </p>
+        )}
         {product.shortDescription && <p className="mt-3">{product.shortDescription}</p>}
         {result?.sku && <p className="mt-3 text-sm text-muted">SKU: {result.sku}</p>}
 

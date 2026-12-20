@@ -5,14 +5,14 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import { buttonClass } from "@/components/ui/button";
-import { priceRange } from "@/lib/options";
+import { conditionLabel, priceRange } from "@/lib/options";
 import type { ProductSummary } from "@/lib/types";
 import { ProductCard } from "./product-card";
 
 const PAGE_SIZE = 24;
 type Choice = { value: string; label: string; count: number };
-type Filters = { query: string; category: string[]; type: string[]; stock: string[]; featured: boolean; from: string; to: string };
-const EMPTY: Filters = { query: "", category: [], type: [], stock: [], featured: false, from: "", to: "" };
+type Filters = { query: string; category: string[]; type: string[]; stock: string[]; condition: string[]; featured: boolean; from: string; to: string };
+const EMPTY: Filters = { query: "", category: [], type: [], stock: [], condition: [], featured: false, from: "", to: "" };
 
 const STOCK: Record<ProductSummary["availability"], string> = {
   "in-stock": "In stock",
@@ -34,11 +34,12 @@ function matches(p: ProductSummary, f: Filters) {
   if (f.category.length && !f.category.includes(p.category)) return false;
   if (f.type.length && !f.type.includes(p.productType)) return false;
   if (f.stock.length && !f.stock.includes(p.availability)) return false;
+  if (f.condition.length && !f.condition.includes(p.condition)) return false;
   if (f.featured && !p.featured) return false;
   const range = priceRange(p);
   if (f.from && (!range || range.to < Number(f.from))) return false;
   if (f.to && (!range || range.from > Number(f.to))) return false;
-  const text = `${p.name} ${p.shortDescription} ${p.productType} ${p.categoryName}`.toLowerCase();
+  const text = `${p.name} ${p.shortDescription} ${p.productType} ${p.categoryName} ${conditionLabel(p.condition)}`.toLowerCase();
   // "laptops" should find "laptop".
   return f.query
     .toLowerCase()
@@ -177,6 +178,12 @@ export function Catalogue({ products, byCategory }: { products: ProductSummary[]
             options={choices(products, (p) => p.productType, (p) => p.productType)}
             chosen={filters.type}
             onChange={(type) => set({ type })}
+          />
+          <Checks
+            title="Condition"
+            options={choices(products, (p) => p.condition, (p) => conditionLabel(p.condition))}
+            chosen={filters.condition}
+            onChange={(condition) => set({ condition })}
           />
           <Checks
             title="Availability"
