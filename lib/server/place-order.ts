@@ -1,8 +1,17 @@
 import type { Availability } from "../types.ts";
-import { newOrderId, type Order, readCustomer, readLines, validateCustomer } from "../orders.ts";
+import { type Colour, resolveChoice, type Version } from "../options.ts";
+import { itemName, newOrderId, type Order, readCustomer, readLines, validateCustomer } from "../orders.ts";
 import { orderStore } from "./order-store.ts";
 
-export type Sellable = { slug: string; name: string; price: number | null; availability: Availability };
+export type Sellable = {
+  slug: string;
+  name: string;
+  price: number | null;
+  sku: string;
+  versions: Version[];
+  colours: Colour[];
+  availability: Availability;
+};
 
 export class OrderError extends Error {}
 
@@ -13,11 +22,13 @@ export async function placeOrder(body: unknown, products: Sellable[]): Promise<O
   const problem = Object.values(validateCustomer(customer))[0];
   if (problem) throw new OrderError(problem);
 
-  const items = readLines(raw.items).map(({ slug, quantity }) => {
-    const product = products.find((p) => p.slug === slug);
-    if (!product) throw new OrderError("Something in your cart is no longer sold. Refresh the page and try again.");
-    if (product.availability === "out-of-stock") throw new OrderError(`${product.name} is out of stock. Remove it to continue.`);
-    return { slug, name: product.name, price: product.price, quantity };
+  const items = readLines(raw.items).map((line) => {
+    const product = products.find((p) => p.slug === line.slug);
+    const choice = product && resolveChoice(product, line);
+    if (!choice) throw new OrderError("Something in your cart is no longer sold. Refresh the page and try again.");
+    const item = { ...line, name: product.name, price: choice.price, ...(choice.sku && { sku: choice.sku }) };
+    if (choice.soldOut) throw new OrderError(`${itemName(item)} is out of stock. Remove it to continue.`);
+    return item;
   });
   if (!items.length) throw new OrderError("Your cart is empty.");
 

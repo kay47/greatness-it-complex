@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { MAX_QUANTITY, type OrderLine, readLines } from "./orders";
+import { lineKey, MAX_QUANTITY, type OrderLine, readLines } from "./orders";
 
 // The cart lives in the visitor's own browser until they send the order.
 
@@ -51,12 +51,11 @@ function subscribe(listener: () => void) {
 
 export const useCart = () => useSyncExternalStore(subscribe, read, () => NONE);
 
-export function addToCart(slug: string, quantity = 1) {
-  write(readLines([...read(), { slug, quantity }]));
-}
-/** A quantity of 0 removes the product. */
-export function setQuantity(slug: string, quantity: number) {
+export const addToCart = (line: OrderLine) => write(readLines([...read(), line]));
+
+/** `key` comes from lineKey(). A quantity of 0 removes the line. */
+export function setQuantity(key: string, quantity: number) {
   const next = Math.min(MAX_QUANTITY, Math.max(0, Math.floor(quantity) || 0));
-  write(read().flatMap((l) => (l.slug !== slug ? [l] : next ? [{ slug, quantity: next }] : [])));
+  write(read().flatMap((l) => (lineKey(l) !== key ? [l] : next ? [{ ...l, quantity: next }] : [])));
 }
 export const clearCart = () => write(NONE);

@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { SlidersHorizontal } from "lucide-react";
 import { buttonClass } from "@/components/ui/button";
+import { priceRange } from "@/lib/options";
 import type { ProductSummary } from "@/lib/types";
 import { ProductCard } from "./product-card";
 
@@ -25,8 +26,8 @@ const sorters: Record<string, (a: ProductSummary, b: ProductSummary) => number> 
   name: (a, b) => a.name.localeCompare(b.name),
   "name-desc": (a, b) => b.name.localeCompare(a.name),
   // Products without a price go last.
-  price: (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity) || a.name.localeCompare(b.name),
-  "price-desc": (a, b) => (b.price ?? -1) - (a.price ?? -1) || a.name.localeCompare(b.name),
+  price: (a, b) => (priceRange(a)?.from ?? Infinity) - (priceRange(b)?.from ?? Infinity) || a.name.localeCompare(b.name),
+  "price-desc": (a, b) => (priceRange(b)?.to ?? -1) - (priceRange(a)?.to ?? -1) || a.name.localeCompare(b.name),
 };
 
 function matches(p: ProductSummary, f: Filters) {
@@ -34,8 +35,9 @@ function matches(p: ProductSummary, f: Filters) {
   if (f.type.length && !f.type.includes(p.productType)) return false;
   if (f.stock.length && !f.stock.includes(p.availability)) return false;
   if (f.featured && !p.featured) return false;
-  if (f.from && (p.price === null || p.price < Number(f.from))) return false;
-  if (f.to && (p.price === null || p.price > Number(f.to))) return false;
+  const range = priceRange(p);
+  if (f.from && (!range || range.to < Number(f.from))) return false;
+  if (f.to && (!range || range.from > Number(f.to))) return false;
   const text = `${p.name} ${p.shortDescription} ${p.productType} ${p.categoryName}`.toLowerCase();
   // "laptops" should find "laptop".
   return f.query
@@ -113,7 +115,7 @@ export function Catalogue({ products, byCategory }: { products: ProductSummary[]
     [products, filters, sort],
   );
   const filtered = JSON.stringify(filters) !== JSON.stringify(EMPTY);
-  const priced = products.some((p) => p.price !== null);
+  const priced = products.some((p) => priceRange(p));
 
   return (
     <section aria-label="Products" className="shell pb-14">

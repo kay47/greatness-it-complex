@@ -40,6 +40,15 @@ The menus are the same in `/admin` and Pages CMS.
 
 Uploaded pictures are saved in `public/media/`.
 
+## Prices, sizes and colours
+
+Open a product in `/admin` or Pages CMS.
+
+- **Price** is what customers see. Leave it empty to show "Price on request".
+- **Sizes** are for products sold in more than one, such as 256GB and 512GB. Each can have its own price and SKU. One without a price uses the main price. The product list then shows the range.
+- **Colours** appear as dots. Give a colour its own picture and it shows when a customer picks it.
+- Untick **In stock** on a size or colour to show it crossed out.
+
 ## Orders
 
 Customers add products to the cart, give their name and phone number, and press **Order on WhatsApp**. The order is saved first, then WhatsApp opens with it written out. No payment is taken on the website.

@@ -146,6 +146,16 @@ function Single({ field, value, at, context, onChange }: ControlProps) {
         onChange={(e) => onChange(e.target.value === "" ? null : Number(e.target.value))}
       />
     );
+  if (field.name === "swatch")
+    return (
+      <input
+        {...common}
+        type="color"
+        value={/^#[0-9a-f]{6}$/i.test(text) ? text : "#000000"}
+        onChange={(e) => onChange(e.target.value)}
+        className="block h-11 w-24 rounded-field border border-[#8d99b3] bg-white p-1"
+      />
+    );
   return <input {...common} type={field.type === "date" ? "date" : "text"} value={text} onChange={(e) => onChange(e.target.value)} />;
 }
 

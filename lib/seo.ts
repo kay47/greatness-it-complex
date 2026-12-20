@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getContact, getGeneral, getSeo, getSocialLinks, optionalImage } from "./content";
+import { priceRange } from "./options";
 import type { Article, Product } from "./types";
 
 /** CMS setting first, then the environment variable, then the address the host provides. */
@@ -67,6 +68,7 @@ const STOCK = { "in-stock": "InStock", "out-of-stock": "OutOfStock", "pre-order"
 
 export function productJsonLd(p: Product, categoryName: string) {
   const url = absolute("/products/" + p.slug);
+  const range = priceRange(p);
   return {
     "@context": "https://schema.org",
     "@type": "Product",
@@ -76,10 +78,12 @@ export function productJsonLd(p: Product, categoryName: string) {
     image: [p.image, ...p.gallery].map(absolute),
     url,
     // An offer is only published when the owner has entered a real price.
-    ...(p.price !== null && {
+    ...(p.sku && { sku: p.sku }),
+    ...(range && {
       offers: {
-        "@type": "Offer",
-        price: p.price,
+        ...(range.from === range.to
+          ? { "@type": "Offer", price: range.from }
+          : { "@type": "AggregateOffer", lowPrice: range.from, highPrice: range.to, offerCount: p.versions.length }),
         priceCurrency: "GHS",
         url,
         ...(p.availability !== "ask" && { availability: "https://schema.org/" + STOCK[p.availability] }),

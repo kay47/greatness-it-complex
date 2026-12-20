@@ -3,9 +3,12 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
+import { priceRange, readColours, readVersions } from "../lib/options.ts";
 import { isOrderId, newOrderId, orderMessage, orderTotal, readCustomer, readLines, validateCustomer } from "../lib/orders.ts";
 
 const customer = { name: " Ama ", phone: "024 000 0000", delivery: "deliver", address: "Madina", note: "" };
+
+const none = { sku: "", versions: [], colours: [] };
 
 test("cart lines are cleaned and joined", () => {
   assert.deepEqual(
@@ -46,6 +49,34 @@ test("the message shows totals and prices still to confirm", () => {
   assert.match(message, /Name: Ama\nPhone: 024 000 0000\nDeliver to: Madina/);
 });
 
+test("sizes and colours set the price, and unknown or sold out ones are refused", async () => {
+  process.env.ORDERS_DIR = fs.mkdtempSync(path.join(os.tmpdir(), "orders-"));
+  const { placeOrder } = await import("../lib/server/place-order.ts");
+  const phone = {
+    slug: "p",
+    name: "Phone",
+    price: 100,
+    sku: "P",
+    availability: "in-stock" as const,
+    versions: readVersions([{ name: "256GB", price: 150, sku: "P-256" }, { name: "128GB" }, { name: "1TB", price: 9, available: false }, { name: "" }]),
+    colours: readColours([{ name: "Black", swatch: "#000000" }, { name: "Red", swatch: "javascript:x" }, { name: "Red" }]),
+  };
+  assert.deepEqual(priceRange(phone), { from: 9, to: 150 });
+  assert.equal(priceRange({ price: null, versions: [] }), null);
+  assert.deepEqual(phone.colours.map((c) => c.swatch), ["#000000", "#cccccc"]);
+  const buy = (...items: object[]) => placeOrder({ customer, items: items.map((i) => ({ slug: "p", quantity: 1, ...i })) }, [phone]);
+  const order = await buy({ version: "256GB", colour: "Black" }, { version: "256GB", colour: "Black" }, { version: "128GB", colour: "Red" });
+  assert.deepEqual(order.items.map((i) => [i.version, i.colour, i.price, i.sku, i.quantity]), [
+    ["256GB", "Black", 150, "P-256", 2],
+    ["128GB", "Red", 100, "P", 1],
+  ]);
+  assert.match(orderMessage("Shop", order, String), /2 x Phone \(256GB, Black\): 300/);
+  await assert.rejects(buy({ version: "1TB", colour: "Black" }), /Phone \(1TB, Black\) is out of stock/);
+  await assert.rejects(buy({ version: "2TB", colour: "Black" }), /no longer sold/);
+  await assert.rejects(buy({ colour: "Black" }), /no longer sold/);
+  fs.rmSync(process.env.ORDERS_DIR, { recursive: true });
+});
+
 test("order numbers start with the date and cannot be used as a path", () => {
   const id = newOrderId(new Date("2026-12-20T10:00:00Z"));
   assert.ok(id.startsWith("261220-") && isOrderId(id));
@@ -57,8 +88,8 @@ test("orders use the shop's prices and are stored, updated and listed", async ()
   const { placeOrder } = await import("../lib/server/place-order.ts");
   const { listOrders, orderStore } = await import("../lib/server/order-store.ts");
   const products = [
-    { slug: "a", name: "iPhone", price: 100, availability: "in-stock" as const },
-    { slug: "b", name: "Old phone", price: 5, availability: "out-of-stock" as const },
+    { ...none, slug: "a", name: "iPhone", price: 100, availability: "in-stock" as const },
+    { ...none, slug: "b", name: "Old phone", price: 5, availability: "out-of-stock" as const },
   ];
   const order = await placeOrder({ customer, items: [{ slug: "a", quantity: 2, price: 1, name: "Cheap" }] }, products);
   assert.deepEqual(order.items, [{ slug: "a", name: "iPhone", price: 100, quantity: 2 }]);

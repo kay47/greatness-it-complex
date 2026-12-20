@@ -7,7 +7,8 @@ import { WhatsappIcon } from "@/components/ui/icons";
 import { Picture } from "@/components/ui/picture";
 import { clearCart, setQuantity, useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
-import { type Customer, type Order, orderMessage, orderTotal, readCustomer, validateCustomer } from "@/lib/orders";
+import { choiceLabel, resolveChoice } from "@/lib/options";
+import { type Customer, lineKey, type Order, orderMessage, orderTotal, readCustomer, validateCustomer } from "@/lib/orders";
 import type { ProductSummary } from "@/lib/types";
 import { whatsappLink } from "@/lib/whatsapp";
 import { Quantity } from "./quantity";
@@ -33,9 +34,13 @@ function lastSent(): Sent | null {
 export function CartView({ products, business, whatsapp, address }: Props) {
   const ready = useSyncExternalStore(never, () => true, () => false);
   const cart = useCart();
-  const items = cart.flatMap(({ slug, quantity }) => {
-    const product = products.find((p) => p.slug === slug);
-    return product ? [{ ...product, quantity }] : [];
+  const items = cart.flatMap((line) => {
+    const product = products.find((p) => p.slug === line.slug);
+    // Skip anything the shop has stopped selling since it was added.
+    const choice = product && resolveChoice(product, line);
+    if (!choice) return [];
+    const colourImage = product.colours.find((c) => c.name === line.colour)?.image;
+    return [{ ...line, ...choice, name: product.name, image: colourImage || product.image, key: lineKey(line) }];
   });
   const [sent, setSent] = useState<Sent | null>(null);
   const form = useRef<HTMLFormElement>(null);
@@ -117,7 +122,7 @@ export function CartView({ products, business, whatsapp, address }: Props) {
       return;
     }
     setBusy(true);
-    const lines = items.map(({ slug, name, price, quantity }) => ({ slug, name, price, quantity }));
+    const lines = items.map(({ slug, version, colour, name, price, quantity }) => ({ slug, version, colour, name, price, quantity }));
     try {
       const response = await fetch("/api/orders", {
         method: "POST",
@@ -155,7 +160,7 @@ export function CartView({ products, business, whatsapp, address }: Props) {
       <section aria-label="Your items">
         <ul className="divide-y divide-line border-y border-line">
           {items.map((item) => (
-            <li key={item.slug} className="flex gap-4 py-4">
+            <li key={item.key} className="flex gap-4 py-4">
               <Link
                 href={`/products/${item.slug}`}
                 tabIndex={-1}
@@ -171,15 +176,16 @@ export function CartView({ products, business, whatsapp, address }: Props) {
                       {item.name}
                     </Link>
                   </h2>
+                  {choiceLabel(item) && <p className="text-sm">{choiceLabel(item)}</p>}
                   <p className="text-sm text-muted">{item.price === null ? "Price confirmed on WhatsApp" : formatPrice(item.price)}</p>
-                  {item.availability === "out-of-stock" && <p className="text-sm font-medium text-[#b42318]">Out of stock</p>}
+                  {item.soldOut && <p className="text-sm font-medium text-[#b42318]">Out of stock</p>}
                 </div>
                 <div className="flex items-center gap-3">
-                  <Quantity value={item.quantity} label={item.name} min={1} onChange={(n) => setQuantity(item.slug, n)} />
+                  <Quantity value={item.quantity} label={item.name} min={1} onChange={(n) => setQuantity(item.key, n)} />
                   <button
                     type="button"
                     aria-label={`Remove ${item.name}`}
-                    onClick={() => setQuantity(item.slug, 0)}
+                    onClick={() => setQuantity(item.key, 0)}
                     className="min-h-10 text-sm font-semibold text-blue underline-offset-4 hover:underline"
                   >
                     Remove

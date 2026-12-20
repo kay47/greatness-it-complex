@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { RefreshCw, Trash2 } from "lucide-react";
 import { WhatsappIcon } from "@/components/ui/icons";
 import { formatPrice } from "@/lib/format";
-import { type Order, ORDER_STATUSES, type OrderStatus, orderTotal } from "@/lib/orders";
+import { itemName, lineKey, type Order, ORDER_STATUSES, type OrderStatus, orderTotal } from "@/lib/orders";
 import { whatsappLink } from "@/lib/whatsapp";
 import { errorText, iconButtonClass, inputClass, Notice } from "./ui";
 
@@ -137,9 +137,10 @@ export function Orders({ token, business }: { token: string; business: string })
               </div>
               <ul className="my-4 divide-y divide-line border-y border-line">
                 {o.items.map((i) => (
-                  <li key={i.slug} className="flex justify-between gap-4 py-2">
+                  <li key={lineKey(i)} className="flex justify-between gap-4 py-2">
                     <span>
-                      {i.quantity} x {i.name}
+                      {i.quantity} x {itemName(i)}
+                      {i.sku && <span className="block text-sm text-muted">SKU {i.sku}</span>}
                     </span>
                     <span className={i.price === null ? "text-muted" : ""}>
                       {i.price === null ? "Price to confirm" : formatPrice(i.price * i.quantity)}

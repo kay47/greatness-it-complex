@@ -1,5 +1,6 @@
 import { getCategories } from "./categories";
 import { getContact, getFeaturedSlugs, getGeneral, image, optionalImage, readCollection } from "./content";
+import { readColours, readPrice, readVersions } from "./options";
 import { siteUrl } from "./seo";
 import type { Product, ProductSummary } from "./types";
 import { messages, whatsappLink } from "./whatsapp";
@@ -20,6 +21,10 @@ export function getProducts(): Product[] {
     specifications: [],
     packaging: [],
     price: null,
+    sku: "",
+    versionLabel: "",
+    versions: [],
+    colours: [],
     availability: "ask",
     label: "",
     featured: false,
@@ -30,7 +35,9 @@ export function getProducts(): Product[] {
     .filter((p) => p.name && categories.has(p.category))
     .map((p) => ({
       ...p,
-      price: typeof p.price === "number" && p.price > 0 ? p.price : null,
+      price: readPrice(p.price),
+      versions: readVersions(p.versions),
+      colours: readColours(p.colours).map((c) => ({ ...c, image: optionalImage(c.image) })),
       image: image(p.image),
       imageAlt: p.imageAlt || p.name,
       gallery: p.gallery.map(optionalImage).filter(Boolean),
@@ -55,6 +62,9 @@ export function summarise(products: Product[]): ProductSummary[] {
     image: p.image,
     imageAlt: p.imageAlt,
     price: p.price,
+    sku: p.sku,
+    versions: p.versions,
+    colours: p.colours,
     availability: p.availability,
     label: p.label,
     featured: p.featured,

@@ -1,10 +1,12 @@
 // Rules shared by the cart page, the server and the admin.
 
+import { type Choice, choiceLabel } from "./options.ts";
+
 export const ORDER_STATUSES = ["New", "Confirmed", "Completed", "Cancelled"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
-export type OrderLine = { slug: string; quantity: number };
+export type OrderLine = Choice & { slug: string; quantity: number };
 /** `price` is null when the shop confirms it in the reply. */
-export type OrderItem = OrderLine & { name: string; price: number | null };
+export type OrderItem = OrderLine & { name: string; price: number | null; sku?: string };
 export type Customer = {
   name: string;
   phone: string;
@@ -43,13 +45,24 @@ export function validateCustomer(c: Customer): Partial<Record<keyof Customer, st
 /** Keeps valid lines only and joins repeated products. Anything else is dropped. */
 export function readLines(raw: unknown): OrderLine[] {
   if (!Array.isArray(raw)) return [];
-  const quantities = new Map<string, number>();
+  const lines = new Map<string, OrderLine>();
   for (const line of raw.slice(0, MAX_LINES) as Partial<OrderLine>[]) {
     if (typeof line?.slug !== "string" || !Number.isInteger(line.quantity) || line.quantity! < 1) continue;
-    quantities.set(line.slug, Math.min(MAX_QUANTITY, (quantities.get(line.slug) ?? 0) + line.quantity!));
+    const version = text(line.version, 80);
+    const colour = text(line.colour, 80);
+    const clean: OrderLine = { slug: line.slug, ...(version && { version }), ...(colour && { colour }), quantity: line.quantity! };
+    const key = lineKey(clean);
+    clean.quantity = Math.min(MAX_QUANTITY, (lines.get(key)?.quantity ?? 0) + clean.quantity);
+    lines.set(key, clean);
   }
-  return [...quantities].map(([slug, quantity]) => ({ slug, quantity }));
+  return [...lines.values()];
 }
+
+/** The same product in another size or colour is another line. */
+export const lineKey = (l: Choice & { slug: string }) => JSON.stringify([l.slug, l.version ?? "", l.colour ?? ""]);
+
+/** Such as "iPhone Pro (256GB, Black)". */
+export const itemName = (i: Choice & { name: string }) => i.name + (choiceLabel(i) ? ` (${choiceLabel(i)})` : "");
 
 /** The total of priced items, and whether some prices are still to be confirmed. */
 export const orderTotal = (items: Pick<OrderItem, "price" | "quantity">[]) => ({
@@ -64,7 +77,7 @@ export function orderMessage(
 ): string {
   const { total, unpriced } = orderTotal(order.items);
   const lines = order.items.map(
-    (i) => `${i.quantity} x ${i.name}: ${i.price === null ? "price to be confirmed" : formatPrice(i.price * i.quantity)}`,
+    (i) => `${i.quantity} x ${itemName(i)}: ${i.price === null ? "price to be confirmed" : formatPrice(i.price * i.quantity)}`,
   );
   return [
     `Hello ${business}, I would like to place an order.`,

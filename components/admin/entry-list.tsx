@@ -4,9 +4,18 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import type { OpenDoc } from "@/lib/admin/files";
 import type { Client, Snapshot } from "@/lib/admin/github";
+import { formatRange } from "@/lib/format";
+import { priceRange, readPrice, readVersions } from "@/lib/options";
 import type { Entry } from "@/lib/admin/types";
 import { RepoPicture } from "./repo-picture";
 import { Action, inputClass } from "./ui";
+
+/** Says when a product has no price, so it is easy to see which ones still need it. */
+function priceText({ entry, doc }: OpenDoc) {
+  if (entry.name !== "products") return "";
+  const range = priceRange({ price: readPrice(doc.price), versions: readVersions(doc.versions) });
+  return range ? formatRange(range) : "no price yet";
+}
 
 type Props = {
   entry: Entry;
@@ -23,7 +32,7 @@ export function EntryList({ entry, docs, categoryNames, client, snapshot, onOpen
   const hasPictures = entry.fields.some((f) => f.name === "image");
   const title = (d: OpenDoc) => String(d.doc[entry.primary] || d.path.split("/").pop());
   const details = (d: OpenDoc) =>
-    [d.doc.company, categoryNames[String(d.doc.category)] ?? d.doc.category, d.doc.date, typeof d.doc.price === "number" && `GH₵${d.doc.price}`]
+    [d.doc.company, categoryNames[String(d.doc.category)] ?? d.doc.category, d.doc.date, priceText(d)]
       .filter(Boolean)
       .join(", ");
 

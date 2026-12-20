@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { AddToCart } from "@/components/cart/add-to-cart";
+import { buttonClass } from "@/components/ui/button";
 import { Picture } from "@/components/ui/picture";
-import { formatPrice } from "@/lib/format";
+import { formatRange } from "@/lib/format";
+import { needsChoice, priceRange } from "@/lib/options";
 import type { ProductSummary } from "@/lib/types";
 
 /** The grid that product cards sit in, outside the catalogue. */
@@ -9,6 +11,7 @@ export const productGrid = "grid grid-cols-2 gap-x-3 gap-y-7 sm:grid-cols-3 sm:g
 
 export function ProductCard({ product: p }: { product: ProductSummary }) {
   const href = `/products/${p.slug}`;
+  const soldOut = p.availability === "out-of-stock";
   return (
     <article className="group flex h-full flex-col text-center">
       <Link href={href} tabIndex={-1} aria-hidden="true" className="relative block aspect-square overflow-hidden rounded-tile bg-tile">
@@ -22,9 +25,24 @@ export function ProductCard({ product: p }: { product: ProductSummary }) {
           {p.name}
         </Link>
       </h3>
-      <p className="mb-2.5 text-sm text-muted">{p.price !== null ? formatPrice(p.price) : "Price on request"}</p>
-      <div className="mt-auto">
-        <AddToCart product={p} />
+      <p className="text-sm font-semibold">{formatRange(priceRange(p))}</p>
+      {p.colours.length > 0 && (
+        <ul aria-label="Colours" className="mt-1.5 flex justify-center gap-1.5">
+          {p.colours.slice(0, 6).map((c) => (
+            <li key={c.name} title={c.name} className="size-3.5 rounded-full border border-ink/25" style={{ background: c.swatch }}>
+              <span className="sr-only">{c.name}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div className="mt-auto pt-2.5">
+        {needsChoice(p) && !soldOut ? (
+          <Link href={href} aria-label={`Choose options for ${p.name}`} className={buttonClass("outline", "w-full px-3 text-sm")}>
+            Choose options
+          </Link>
+        ) : (
+          <AddToCart product={p} soldOut={soldOut} />
+        )}
       </div>
     </article>
   );

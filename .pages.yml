@@ -82,9 +82,70 @@ content:
         label: Product type
         description: Used in the Type filter, such as Gaming or Audio. Spell it the same way each time.
         type: string
+      - name: price
+        label: Price in Ghana cedis
+        description: Numbers only, such as 4500. Leave empty to show "Price on request".
+        type: number
+        options: { min: 0 }
+      - name: availability
+        label: Availability
+        type: select
+        default: ask
+        options:
+          values:
+            - { value: ask, label: Ask us }
+            - { value: in-stock, label: In stock }
+            - { value: out-of-stock, label: Out of stock }
+            - { value: pre-order, label: Pre-order }
+      - name: sku
+        label: SKU
+        description: Optional. Your own stock code.
+        type: string
+      - name: versionLabel
+        label: What the sizes are called
+        description: Such as Capacity, Storage or Memory.
+        type: string
+        default: Capacity
+      - name: versions
+        label: Sizes
+        description: Optional. Add one for each size you sell, such as 12GB + 256GB, each with its own price.
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{name}" }
+        fields:
+          - { name: name, label: Size, description: "Such as 12GB + 256GB", type: string, required: true }
+          - name: price
+            label: Price in Ghana cedis
+            description: Leave empty to use the product's main price.
+            type: number
+            options: { min: 0 }
+          - { name: sku, label: SKU, type: string }
+          - { name: available, label: In stock, type: boolean, default: true }
+      - name: colours
+        label: Colours
+        description: Optional. Add one for each colour you sell.
+        type: object
+        list:
+          collapsible: { collapsed: true, summary: "{name}" }
+        fields:
+          - { name: name, label: Colour name, description: "Such as Black", type: string, required: true }
+          - name: swatch
+            label: Colour shown to customers
+            description: "Pick the closest colour. In Pages CMS, type its code, such as #1f2937."
+            type: string
+            default: "#000000"
+            pattern:
+              regex: "^#[0-9a-fA-F]{6}$"
+              message: "Use a colour code such as #1f2937"
+          - name: image
+            label: Picture in this colour
+            description: Optional. It shows when a customer chooses the colour.
+            type: image
+            options: { path: products }
+          - { name: available, label: In stock, type: boolean, default: true }
       - name: shortDescription
         label: Short description
-        description: One short sentence shown on the product card.
+        description: One short sentence shown under the product name.
         type: text
         required: true
         options: { maxlength: 140 }
@@ -112,21 +173,6 @@ content:
         description: Such as Single unit, or Box of 10.
         type: string
         list: true
-      - name: price
-        label: Price in Ghana cedis
-        description: Leave empty to show "Request a quote".
-        type: number
-        options: { min: 0 }
-      - name: availability
-        label: Availability
-        type: select
-        default: ask
-        options:
-          values:
-            - { value: ask, label: Ask us }
-            - { value: in-stock, label: In stock }
-            - { value: out-of-stock, label: Out of stock }
-            - { value: pre-order, label: Pre-order }
       - name: label
         label: Badge on the picture
         description: Optional. One or two words, such as New or Offer.

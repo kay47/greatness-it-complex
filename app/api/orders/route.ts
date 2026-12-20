@@ -1,4 +1,5 @@
 import { readCollection } from "@/lib/content";
+import { readColours, readPrice, readVersions } from "@/lib/options";
 import { listOrders } from "@/lib/server/order-store";
 import { OrderError, placeOrder, type Sellable } from "@/lib/server/place-order";
 import { refuseUnlessOwner } from "@/lib/server/shop-owner";
@@ -14,11 +15,14 @@ function sellable(): Sellable[] {
     name: "",
     category: "",
     price: null,
+    sku: "",
+    versions: [],
+    colours: [],
     availability: "ask",
     visible: false,
   })
     .filter((p) => p.name && categories.has(p.category))
-    .map((p) => ({ ...p, price: typeof p.price === "number" && p.price > 0 ? p.price : null }));
+    .map((p) => ({ ...p, price: readPrice(p.price), versions: readVersions(p.versions), colours: readColours(p.colours) }));
 }
 
 /** A customer places an order. */
