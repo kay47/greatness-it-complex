@@ -5,7 +5,7 @@ date: "2026-12-19"
 category: Repairs
 author: Greatness IT Complex
 image: /media/services/repair.webp
-imageAlt: "Technician repairing a laptop"
+imageAlt: "Laptop opened up, showing its fan, battery and circuit board"
 summary: "Some slow laptops only need a new drive or more memory. Others are not worth the cost."
 visible: true
 seoTitle: ""

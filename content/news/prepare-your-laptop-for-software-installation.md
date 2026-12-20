@@ -5,7 +5,7 @@ date: "2026-12-18"
 category: Software
 author: Greatness IT Complex
 image: /media/services/software.webp
-imageAlt: "Laptop screen showing a Windows desktop"
+imageAlt: "Microsoft 365 app icons, including Word, Excel, PowerPoint, Outlook and Teams"
 summary: "Back up your files, list your programs and find your licence keys before you hand it over."
 visible: true
 seoTitle: ""

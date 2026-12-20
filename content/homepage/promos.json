@@ -7,7 +7,7 @@
       "linkLabel": "See repairs",
       "href": "/services#repair-and-upgrades",
       "image": "/media/services/repair.webp",
-      "imageAlt": "Technician repairing an open laptop with hand tools"
+      "imageAlt": "Laptop opened up, showing its fan, battery and circuit board"
     },
     {
       "visible": true,
@@ -25,7 +25,7 @@
       "linkLabel": "See software installation",
       "href": "/services#software-installation",
       "image": "/media/services/software.webp",
-      "imageAlt": "Laptop screen showing a Windows desktop"
+      "imageAlt": "Microsoft 365 app icons, including Word, Excel, PowerPoint, Outlook and Teams"
     }
   ]
 }
