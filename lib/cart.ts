@@ -58,7 +58,10 @@ export const useLastAdded = () => useSyncExternalStore(subscribe, () => lastAdde
 
 export function addToCart(line: OrderLine, name: string) {
   lastAdded = { id: (lastAdded?.id ?? 0) + 1, name, quantity: line.quantity };
-  write(readLines([...read(), line]));
+  // Choosing a size or colour replaces the same product added before it had any.
+  const replaced = (l: OrderLine) =>
+    l.slug === line.slug && ((!l.version && Boolean(line.version)) || (!l.colour && Boolean(line.colour)));
+  write(readLines([...read().filter((l) => !replaced(l)), line]));
 }
 
 /** `key` comes from lineKey(). A quantity of 0 removes the line. */

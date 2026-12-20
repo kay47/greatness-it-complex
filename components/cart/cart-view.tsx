@@ -36,12 +36,15 @@ export function CartView({ products, business, whatsapp, address }: Props) {
   const cart = useCart();
   const items = cart.flatMap((line) => {
     const product = products.find((p) => p.slug === line.slug);
-    // Skip anything the shop has stopped selling since it was added.
     const choice = product && resolveChoice(product, line);
     if (!choice) return [];
     const colourImage = product.colours.find((c) => c.name === line.colour)?.image;
     return [{ ...line, ...choice, name: product.name, image: colourImage || product.image, key: lineKey(line) }];
   });
+  // Added before the shop changed the product's sizes or colours, or stopped selling it.
+  const outdated = cart
+    .map((line) => ({ key: lineKey(line), line, product: products.find((p) => p.slug === line.slug) }))
+    .filter(({ line, product }) => !product || !resolveChoice(product, line));
   const [sent, setSent] = useState<Sent | null>(null);
   const form = useRef<HTMLFormElement>(null);
   const [delivery, setDelivery] = useState<Customer["delivery"]>("collect");
@@ -51,7 +54,7 @@ export function CartView({ products, business, whatsapp, address }: Props) {
 
   if (!ready) return <p className="py-16 text-center text-muted">Opening your cart</p>;
 
-  const done = sent ?? (items.length ? null : lastSent());
+  const done = sent ?? (cart.length ? null : lastSent());
   if (done) {
     return (
       <div className="mx-auto max-w-xl rounded-tile bg-tile px-6 py-10 text-center">
@@ -81,12 +84,63 @@ export function CartView({ products, business, whatsapp, address }: Props) {
     );
   }
 
-  if (!items.length) {
+  if (!cart.length) {
     return (
       <div className="mx-auto max-w-xl rounded-tile bg-tile px-6 py-10 text-center">
         <h2 className="h-section">Your cart is empty</h2>
         <p className="mt-2 text-muted">Add what you want to buy, then send us the order on WhatsApp.</p>
         <Link href="/products" className={buttonClass("primary", "mt-6")}>
+          Browse products
+        </Link>
+      </div>
+    );
+  }
+
+  const outdatedList = outdated.length > 0 && (
+    <section aria-labelledby="outdated" className="mb-6 rounded-tile border-l-4 border-orange bg-[#fff4e5] px-5 py-4">
+      <h2 id="outdated" className="text-base font-bold">
+        {outdated.length === 1 ? "One item needs your attention" : `${outdated.length} items need your attention`}
+      </h2>
+      <p className="text-sm">These are not part of your order yet.</p>
+      <ul className="mt-2 divide-y divide-ink/10">
+        {outdated.map(({ key, line, product }) => {
+          const name = product?.name ?? line.slug.replace(/-/g, " ");
+          return (
+            <li key={key} className="flex flex-wrap items-center justify-between gap-x-5 gap-y-1 py-2">
+              <div>
+                <p className="font-semibold">
+                  {line.quantity} x {name}
+                  {choiceLabel(line) && ` (${choiceLabel(line)})`}
+                </p>
+                <p className="text-sm">{product ? "The options have changed since you added this." : "We no longer sell this."}</p>
+              </div>
+              <div className="flex gap-4 text-sm font-semibold text-blue">
+                {product && (
+                  <Link href={`/products/${line.slug}`} className="py-2 underline-offset-4 hover:underline">
+                    Choose options
+                  </Link>
+                )}
+                <button
+                  type="button"
+                  aria-label={`Remove ${name}`}
+                  onClick={() => setQuantity(key, 0)}
+                  className="py-2 underline-offset-4 hover:underline"
+                >
+                  Remove
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+
+  if (!items.length) {
+    return (
+      <div className="mx-auto max-w-2xl">
+        {outdatedList}
+        <Link href="/products" className={buttonClass("primary")}>
           Browse products
         </Link>
       </div>
@@ -158,6 +212,7 @@ export function CartView({ products, business, whatsapp, address }: Props) {
   return (
     <div className="grid items-start gap-x-10 gap-y-8 lg:grid-cols-[1fr_360px]">
       <section aria-label="Your items">
+        {outdatedList}
         <ul className="divide-y divide-line border-y border-line">
           {items.map((item) => (
             <li key={item.key} className="flex gap-4 py-4">
