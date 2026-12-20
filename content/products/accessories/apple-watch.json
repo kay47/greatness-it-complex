@@ -3,19 +3,47 @@
   "slug": "apple-watch",
   "category": "accessories",
   "productType": "Smartwatch",
+  "price": 2500,
+  "availability": "in-stock",
+  "sku": "",
+  "versionLabel": "Storage",
+  "versions": [
+    {
+      "name": "128GB",
+      "price": 2500,
+      "sku": "",
+      "available": true
+    },
+    {
+      "name": "256GB",
+      "price": 3500,
+      "sku": "",
+      "available": true
+    }
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "swatch": "#000000",
+      "image": "",
+      "available": true
+    },
+    {
+      "name": "White",
+      "swatch": "#000000",
+      "image": "",
+      "available": true
+    }
+  ],
   "shortDescription": "Smartwatch that pairs with an iPhone.",
   "description": "Apple’s smartwatch. It needs an iPhone to set up, so check that yours is compatible before you buy.\n\nModels change, so send us a message for the exact specifications, price and availability.",
   "image": "/media/products/apple-watch.webp",
   "imageAlt": "Two Apple Watches with sport bands",
-  "gallery": [],
+  "gallery": [
+    "/media/products/1518ba05f663f8e92a65ed539b11ed90-257b8a.webp"
+  ],
   "specifications": [],
   "packaging": [],
-  "price": null,
-  "sku": "",
-  "versionLabel": "Capacity",
-  "versions": [],
-  "colours": [],
-  "availability": "ask",
   "label": "",
   "featured": true,
   "visible": true,
