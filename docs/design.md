@@ -17,7 +17,7 @@ Agreed on 20 December 2026.
 
 **Constraints.** Static pages only. No backend, database or cart.
 
-**Cart and orders.** Added at the owner's request on 20 December 2026. Checkout opens WhatsApp, and orders are kept in Netlify Blobs because the repository is public. The layout was made more compact at the same time: 15px root size, 1220px page width, filters beside the product grid.
+**Cart and orders.** Added at the owner's request on 20 December 2026. Checkout opens WhatsApp, and orders are kept in private storage because the repository is public: first Netlify Blobs, then from 21 December 2026 an Upstash Redis database connected in Vercel. The layout was made more compact at the same time: 15px root size, 1220px page width, filters beside the product grid.
 
 **Motion.** Added at the owner's request. Movement either answers an action (cart bump, "Added to cart" message, card lift) or is a single quiet cue (fade up on scroll, WhatsApp ring every 6.5 seconds). All of it is off for people who ask their device for reduced motion.
 

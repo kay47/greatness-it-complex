@@ -110,6 +110,55 @@ test("orders use the shop's prices and are stored, updated and listed", async ()
   fs.rmSync(process.env.ORDERS_DIR, { recursive: true });
 });
 
+test("on Vercel, orders are kept in Redis", async () => {
+  const { orderStore, redisSettings } = await import("../lib/server/order-store.ts");
+  assert.equal(redisSettings({}), null);
+  assert.deepEqual(redisSettings({ UPSTASH_REDIS_REST_URL: "https://r.io/", UPSTASH_REDIS_REST_TOKEN: "t" }), { url: "https://r.io", token: "t" });
+
+  // A stand-in for Upstash: it answers the same commands from memory.
+  const data = new Map<string, string>();
+  const sent: string[] = [];
+  const real = globalThis.fetch;
+  globalThis.fetch = (async (url: string, init: RequestInit) => {
+    assert.equal(url, "https://redis.test");
+    assert.equal((init.headers as Record<string, string>).Authorization, "Bearer secret");
+    const [command, key, value, flag] = JSON.parse(String(init.body)) as string[];
+    sent.push(command);
+    if (command === "SET") {
+      if (flag === "NX" && data.has(key)) return Response.json({ result: null });
+      data.set(key, value);
+      return Response.json({ result: "OK" });
+    }
+    if (command === "GET") return Response.json({ result: data.get(key) ?? null });
+    if (command === "DEL") return Response.json({ result: Number(data.delete(key)) });
+    if (command === "SCAN") return Response.json({ result: ["0", [...data.keys()].filter((k) => k.startsWith("order:"))] });
+    return Response.json({ error: "ERR unknown command" }, { status: 400 });
+  }) as typeof fetch;
+  const saved = { ...process.env };
+  delete process.env.ORDERS_DIR;
+  Object.assign(process.env, { NODE_ENV: "production", KV_REST_API_URL: "https://redis.test", KV_REST_API_TOKEN: "secret" });
+  try {
+    const store = orderStore();
+    const order = { id: "261221-ABCD", createdAt: "2026-12-21T09:00:00Z", status: "New" as const, ...readCustomer(customer), items: [] };
+    data.set("other", "not an order");
+    assert.equal(await store.create(order.id, order), true);
+    assert.equal(await store.create(order.id, order), false);
+    await store.put(order.id, { ...order, status: "Completed" });
+    assert.equal((await store.get(order.id))?.status, "Completed");
+    assert.deepEqual(await store.keys(), [order.id]);
+    await store.remove(order.id);
+    assert.equal(await store.get(order.id), null);
+    assert.ok(sent.includes("SCAN"));
+
+    delete process.env.KV_REST_API_URL;
+    delete process.env.NETLIFY;
+    assert.throws(() => orderStore(), /Upstash Redis/);
+  } finally {
+    globalThis.fetch = real;
+    process.env = saved;
+  }
+});
+
 test("only someone who can change the shop's repository may read orders", async () => {
   const { refuseUnlessOwner } = await import("../lib/server/shop-owner.ts");
   const real = globalThis.fetch;

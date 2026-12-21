@@ -20,7 +20,7 @@ npm run dev
 ## Put it online
 
 1. Create a GitHub repository and push this folder to it. `.pages.yml` must be at the top level.
-2. In Netlify or Vercel, import the repository. The build command is `npm run build`.
+2. In Netlify or Vercel, import the repository. The build command is `npm run build`. On Vercel, also connect a Redis database so orders are saved (see **Orders** below).
 3. Sign in to [app.pagescms.org](https://app.pagescms.org) with GitHub, install the app on the repository and open it.
 4. In Pages CMS, open **Site settings > Search and sharing** and enter the website address.
 
@@ -58,11 +58,12 @@ Open a product in `/admin` or Pages CMS.
 
 Customers add products to the cart, give their name and phone number, and press **Order on WhatsApp**. The order is saved first, then WhatsApp opens with it written out. No payment is taken on the website.
 
-- **Where they are kept.** This repository is public, so orders are never saved in it. On Netlify they go into Netlify Blobs, the site's private storage, which needs no setup. On your own computer (`npm run dev`) they go into `.data/orders`, which Git ignores.
+- **Where they are kept.** This repository is public, so orders are never saved in it. On Vercel they go into a private Upstash Redis database (see below). On Netlify without one, they go into Netlify Blobs. On your own computer (`npm run dev`) they go into `.data/orders`, which Git ignores.
 - **Who can read them.** The website asks GitHub whether the person's admin sign-in can change this repository. Anyone else is refused.
 - **Prices** are read from `content/products` when the order arrives, so they cannot be changed in the browser. A product without a price is ordered as "price to be confirmed".
 - **If saving fails**, WhatsApp still opens with the whole order, and the customer is told that the shop only sees it if they send the message.
-- **Another host.** Saving needs Netlify. On any other host, change `lib/server/order-store.ts`.
+- **Connecting the database on Vercel.** Open the project, then **Storage** > **Create Database** > **Upstash for Redis**, choose the free plan and a region near Ghana (Europe), and connect it to the project. Vercel adds `KV_REST_API_URL` and `KV_REST_API_TOKEN` by itself. Then redeploy. Without it, orders still open in WhatsApp, but none are saved and the customer is told so.
+- **Another host.** Set `KV_REST_API_URL` and `KV_REST_API_TOKEN` from any Upstash Redis database, or change `lib/server/order-store.ts`.
 
 ## Customer reviews
 

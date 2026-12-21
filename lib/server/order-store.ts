@@ -5,8 +5,9 @@ import type { Order } from "../orders.ts";
 
 // Orders hold customers' names, phone numbers and addresses, and the GitHub
 // repository is public, so they are never written to it. The live site keeps
-// them in Netlify's private storage. On your own computer they are files in
-// .data/orders, which Git ignores.
+// them in a private Redis database (Upstash, added in Vercel), or in Netlify's
+// own storage when the site runs on Netlify without one. On your own computer
+// they are files in .data/orders, which Git ignores.
 
 type Store = {
   /** Returns false when the key is already taken. */
@@ -53,6 +54,47 @@ function fileStore(dir: string): Store {
   };
 }
 
+/** The address and key that Vercel adds when an Upstash Redis database is connected. */
+export function redisSettings(env: Record<string, string | undefined> = process.env) {
+  const url = env.KV_REST_API_URL || env.UPSTASH_REDIS_REST_URL;
+  const token = env.KV_REST_API_TOKEN || env.UPSTASH_REDIS_REST_TOKEN;
+  return url && token ? { url: url.replace(/\/+$/, ""), token } : null;
+}
+
+const PREFIX = "order:";
+
+/** Talks to Upstash over HTTPS, so no extra package or open connection is needed. */
+function redisStore({ url, token }: { url: string; token: string }): Store {
+  async function send<T>(...command: (string | number)[]): Promise<T> {
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify(command),
+      cache: "no-store",
+    });
+    const reply = (await response.json().catch(() => ({}))) as { result?: T; error?: string };
+    if (!response.ok || reply.error) throw new Error(`Redis ${command[0]} failed: ${reply.error ?? response.status}`);
+    return reply.result as T;
+  }
+  const read = (text: string | null) => (text ? (JSON.parse(text) as Order) : null);
+  return {
+    create: async (key, order) => (await send<string | null>("SET", PREFIX + key, JSON.stringify(order), "NX")) === "OK",
+    put: async (key, order) => void (await send("SET", PREFIX + key, JSON.stringify(order))),
+    get: async (key) => read(await send<string | null>("GET", PREFIX + key)),
+    remove: async (key) => void (await send("DEL", PREFIX + key)),
+    async keys() {
+      const found = new Set<string>();
+      let cursor = "0";
+      do {
+        const [next, batch] = await send<[string, string[]]>("SCAN", cursor, "MATCH", PREFIX + "*", "COUNT", 1000);
+        for (const k of batch) found.add(k.slice(PREFIX.length));
+        cursor = next;
+      } while (cursor !== "0");
+      return [...found];
+    },
+  };
+}
+
 function netlifyStore(): Store {
   const store = getStore({ name: "orders", consistency: "strong" });
   return {
@@ -67,7 +109,10 @@ function netlifyStore(): Store {
 export function orderStore(): Store {
   if (process.env.NODE_ENV !== "production" || process.env.ORDERS_DIR)
     return fileStore(process.env.ORDERS_DIR || path.join(/* turbopackIgnore: true */ process.cwd(), ".data", "orders"));
-  return netlifyStore();
+  const redis = redisSettings();
+  if (redis) return redisStore(redis);
+  if (process.env.NETLIFY) return netlifyStore();
+  throw new Error("No order storage. Connect an Upstash Redis database to the project in Vercel, then deploy again.");
 }
 
 const SHOWN = 300;
