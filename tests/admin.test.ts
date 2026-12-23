@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { seal, unseal } from "../lib/admin/crypto.ts";
+import { passwordProblem, seal, unseal } from "../lib/admin/crypto.ts";
 import { blankDoc, newPath, parseFile, serialiseFile, tidy, updateReferences, validate } from "../lib/admin/files.ts";
 import { createClient } from "../lib/admin/github.ts";
 import type { Entry, Field } from "../lib/admin/types.ts";
@@ -76,6 +76,13 @@ test("only the right password unlocks the key", async () => {
   assert.equal(await unseal(user, "three random words"), "secret-key");
   assert.equal(await unseal(user, "three random word"), null);
   assert.equal(await unseal({ ...user, username: "kofi" }, "three random words"), null);
+});
+
+test("a new password is checked", () => {
+  assert.equal(passwordProblem("ama", "four random words here", "four random words here"), "");
+  assert.match(passwordProblem("ama", "short", "short"), /at least 12/);
+  assert.match(passwordProblem("ama", "Ama likes phones", "Ama likes phones"), /username/);
+  assert.match(passwordProblem("ama", "four random words here", "four random words"), /do not match/);
 });
 
 /** A tiny stand-in for the parts of GitHub that the admin uses. */

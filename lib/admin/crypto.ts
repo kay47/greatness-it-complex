@@ -11,6 +11,14 @@ const toBase64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));
 const fromBase64 = (text: string) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
 export const normaliseUsername = (name: string) => name.trim().toLowerCase();
 
+/** What is wrong with a new password, or "" when it can be used. */
+export function passwordProblem(username: string, password: string, again: string): string {
+  if (password.length < MIN_PASSWORD) return `Use at least ${MIN_PASSWORD} characters for the password.`;
+  if (password.toLowerCase().includes(username)) return "Do not put the username in the password.";
+  if (password !== again) return "The two passwords do not match.";
+  return "";
+}
+
 async function keyFrom(password: string, salt: Uint8Array<ArrayBuffer>, iterations: number) {
   const base = await crypto.subtle.importKey("raw", encode(password), "PBKDF2", false, ["deriveKey"]);
   return crypto.subtle.deriveKey(

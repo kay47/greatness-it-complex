@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MIN_PASSWORD, normaliseUsername, seal } from "@/lib/admin/crypto";
+import { MIN_PASSWORD, normaliseUsername, passwordProblem, seal } from "@/lib/admin/crypto";
 import { type Change, type Snapshot, USERS_FILE } from "@/lib/admin/github";
 import type { SealedUser } from "@/lib/admin/types";
 import { Action, inputClass, Notice } from "./ui";
@@ -25,10 +25,9 @@ export function Users({ snapshot, token, save }: Props) {
     const username = normaliseUsername(name);
     if (!/^[a-z0-9._-]{2,30}$/.test(username))
       return setProblem("Use 2 to 30 letters or numbers for the username, with no spaces.");
-    if (password.length < MIN_PASSWORD) return setProblem(`Use at least ${MIN_PASSWORD} characters for the password.`);
-    if (password.toLowerCase().includes(username)) return setProblem("Do not put the username in the password.");
-    if (password !== data.get("again")) return setProblem("The two passwords do not match.");
-    setProblem("");
+    const wrong = passwordProblem(username, password, String(data.get("again")));
+    setProblem(wrong);
+    if (wrong) return;
     setBusy(true);
     const user = await seal(username, password, token);
     await write([...users.filter((u) => u.username !== username), user], exists ? "Change an admin password" : "Add an admin user");

@@ -79,7 +79,9 @@ The forms at `/admin` are made from `.pages.yml`. Add a field there and it appea
 
 **How passwords work.** `admin/users.json` holds a copy of the GitHub key for each user, encrypted with a key made from their password (PBKDF2-SHA256, 600,000 rounds, then AES-GCM). Passwords are never stored. The file is public, so someone could try to guess passwords offline. Use long ones: four random words are strong.
 
-**If a password leaks or someone leaves.** Remove the user, delete the key at <https://github.com/settings/personal-access-tokens>, make a new one, sign in with it and set the other passwords again.
+**Changing a password.** Sign in and open **My password**. Someone who forgot theirs asks the owner, who signs in with the GitHub key and uses **Users** > **Change password**.
+
+**If a password leaks or someone leaves.** Remove the user, delete the key at <https://github.com/settings/personal-access-tokens>, make a new one, sign in with it and set the other passwords again. Changing the password alone is not enough: this repository's history is public and keeps the old `users.json`, which the old password still opens until the key is deleted.
 
 **When the key expires**, staff see a message saying so. Make a new key and set the passwords again.
 

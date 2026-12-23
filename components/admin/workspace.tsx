@@ -8,6 +8,7 @@ import type { Entry, Group, Repo } from "@/lib/admin/types";
 import type { Session } from "./admin-app";
 import { Editor } from "./editor";
 import { EntryList } from "./entry-list";
+import { MyPassword } from "./my-password";
 import { Orders } from "./orders";
 import { Action, errorText, iconButtonClass, Notice } from "./ui";
 import { Users } from "./users";
@@ -20,8 +21,9 @@ type Props = {
   firstSnapshot: Snapshot | null;
   onSignOut: () => void;
 };
+const TITLES = { orders: "Orders", users: "Users", password: "My password" };
 /** `path` is null for a new item and undefined while a list is open. */
-type View = { entry: Entry | "users" | "orders"; path?: string | null };
+type View = { entry: Entry | "users" | "password" | "orders"; path?: string | null };
 
 export function Workspace({ business, groups, repo, session, firstSnapshot, onSignOut }: Props) {
   const client = useMemo(() => createClient(repo, session.token), [repo, session.token]);
@@ -88,7 +90,7 @@ export function Workspace({ business, groups, repo, session, firstSnapshot, onSi
   }
 
   /** Commits, then shows the result. Returns false when nothing was saved. */
-  async function save(message: string, changes: Change[], next?: View): Promise<boolean> {
+  async function save(message: string, changes: Change[], next?: View, done = "Saved. The website updates in a minute or two."): Promise<boolean> {
     if (!snapshot) return false;
     setNotice(null);
     try {
@@ -99,7 +101,7 @@ export function Workspace({ business, groups, repo, session, firstSnapshot, onSi
     }
     setDirty(false);
     if (next) setView(next);
-    setNotice({ kind: "good", text: "Saved. The website updates in a minute or two." });
+    setNotice({ kind: "good", text: done });
     window.scrollTo(0, 0);
     return true;
   }
@@ -115,6 +117,15 @@ export function Workspace({ business, groups, repo, session, firstSnapshot, onSi
     content = loading || !notice ? <p className="text-muted">Loading your content</p> : <Action onClick={refresh}>Try again</Action>;
   } else if (entry === "users") {
     content = <Users key={snapshot.head} snapshot={snapshot} token={session.token} save={save} />;
+  } else if (entry === "password") {
+    content = (
+      <MyPassword
+        key={snapshot.head}
+        snapshot={snapshot}
+        username={session.name}
+        save={(message, changes) => save(message, changes, undefined, "Password changed. Use the new one the next time you sign in.")}
+      />
+    );
   } else if (entry.type === "collection" && path === undefined) {
     content = (
       <EntryList
@@ -189,7 +200,7 @@ export function Workspace({ business, groups, repo, session, firstSnapshot, onSi
                 </section>
               ),
             )}
-            {session.owner && navButton("users", "Users")}
+            {session.owner ? navButton("users", "Users") : navButton("password", "My password")}
           </nav>
           <div className="mt-6 border-t border-white/20 pt-4">
             <a href="/" target="_blank" rel="noopener" className="flex min-h-10 items-center gap-2 px-3 hover:underline">
@@ -209,7 +220,7 @@ export function Workspace({ business, groups, repo, session, firstSnapshot, onSi
       <main className="min-w-0 px-4 py-6 sm:px-8 lg:px-12 lg:py-9">
         <div className="mx-auto max-w-4xl">
           <div className="flex items-start justify-between gap-4">
-            <h1 className="text-3xl font-bold">{entry === "orders" ? "Orders" : entry === "users" ? "Users" : entry.label}</h1>
+            <h1 className="text-3xl font-bold">{typeof entry === "string" ? TITLES[entry] : entry.label}</h1>
             {entry !== "orders" && (
               <button
                 type="button"
