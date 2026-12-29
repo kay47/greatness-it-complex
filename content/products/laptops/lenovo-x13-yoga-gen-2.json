@@ -1,0 +1,48 @@
+{
+  "name": "LENOVO X13 YOGA GEN 2",
+  "slug": "lenovo-x13-yoga-gen-2",
+  "category": "laptops",
+  "productType": "CONVERTIBLE",
+  "price": 4900,
+  "availability": "ask",
+  "condition": "uk-used",
+  "sku": "",
+  "versionLabel": "Capacity",
+  "versions": [
+    {
+      "name": "256GB",
+      "price": 4900,
+      "sku": "",
+      "available": true
+    }
+  ],
+  "colours": [
+    {
+      "name": "Gray",
+      "swatch": "#333333",
+      "image": "",
+      "available": true
+    }
+  ],
+  "shortDescription": "A touch screen with excellent battery health. Good for studies and data processing.",
+  "description": "Lenovo X13 Yoga Gen 2.\nIntel core i5-1135G7 11th Generation.\n256gb Solid state Drive.\n8gb DDR4 RAM.\nProcessor speed of 2.42GHz.\n8 logical Processors.\n13 inches screen size.\nFull HD And Privacy x360 Touch screen.\nKeyboard backlight.\nFingerprint scanner for passwords.\nExcellent battery and very neat.\nCellular support/sim support.\n3x pieces available.\n",
+  "image": "/media/products/img-6543-78b8f8.png",
+  "imageAlt": "",
+  "gallery": [
+    "/media/products/img-6543-d5cbc7.png",
+    "/media/products/img-6544-234476.png",
+    "/media/products/img-6536-a69eba.png",
+    "/media/products/img-6534-d2ecb1.png",
+    "/media/products/img-6525-55be78.png",
+    "/media/products/img-6529-06f8ff.png",
+    "/media/products/img-6540-a3eb9f.png",
+    "/media/products/img-6546-79de0f.png"
+  ],
+  "specifications": [],
+  "packaging": [],
+  "label": "",
+  "featured": false,
+  "visible": true,
+  "seoTitle": "",
+  "seoDescription": ""
+}
