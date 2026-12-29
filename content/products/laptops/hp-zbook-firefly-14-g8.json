@@ -1,0 +1,43 @@
+{
+  "name": "HP ZBOOK FIREFLY 14 G8",
+  "slug": "hp-zbook-firefly-14-g8",
+  "category": "laptops",
+  "productType": "Business",
+  "price": 4500,
+  "availability": "out-of-stock",
+  "condition": "",
+  "sku": "",
+  "versionLabel": "Capacity",
+  "versions": [
+    {
+      "name": "256GB",
+      "price": 4500,
+      "sku": "",
+      "available": true
+    }
+  ],
+  "colours": [
+    {
+      "name": "Grey",
+      "swatch": "#7a7171",
+      "image": "",
+      "available": true
+    }
+  ],
+  "shortDescription": "HP ZBOOK FIREFLY 14 G8• o Intel Core i5 (11th Generation)",
+  "description": "HP ZBOOK FIREFLY 14 G8• o Intel Core i5 (11th Generation)\nIntel vPro Technology\n16GB RAM\n512GB SSD\n* 14-inch Full HD Display\n3.00GHz Processor Speed\nIntel Iris Xe Graphics\n8 Logical Processors\nBacklit Keyboard\nFingerprint Sensor\nBang & Olufsen Premium Speakers o Bluetooth Connectivity\nBuilt-in Webcam\nHDMI Port\nType-C Port",
+  "image": "/media/products/whatsapp-image-2026-12-21-at-13-42-29-2-b0013c.webp",
+  "imageAlt": "",
+  "gallery": [
+    "/media/products/whatsapp-image-2026-12-21-at-13-44-54-7d92d3.webp",
+    "/media/products/whatsapp-image-2026-12-21-at-13-42-29-1-bf4702.webp",
+    "/media/products/whatsapp-image-2026-12-21-at-13-44-55-3f0f4b.webp"
+  ],
+  "specifications": [],
+  "packaging": [],
+  "label": "",
+  "featured": false,
+  "visible": true,
+  "seoTitle": "",
+  "seoDescription": ""
+}
