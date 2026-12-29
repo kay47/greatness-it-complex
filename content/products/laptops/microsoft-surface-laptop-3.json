@@ -1,0 +1,46 @@
+{
+  "name": "MICROSOFT SURFACE LAPTOP 3",
+  "slug": "microsoft-surface-laptop-3",
+  "category": "laptops",
+  "productType": "UltraBook",
+  "price": 4650,
+  "availability": "ask",
+  "condition": "uk-used",
+  "sku": "",
+  "versionLabel": "Capacity",
+  "versions": [
+    {
+      "name": "256",
+      "price": 4650,
+      "sku": "",
+      "available": true
+    }
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "swatch": "#000000",
+      "image": "",
+      "available": true
+    }
+  ],
+  "shortDescription": "Microsoft surface Laptop 3",
+  "description": "",
+  "image": "/media/products/img-5685-672b75.png",
+  "imageAlt": "",
+  "gallery": [
+    "/media/products/img-5715-525dd0.png",
+    "/media/products/img-5678-226f59.png",
+    "/media/products/img-5679-bb4e30.png",
+    "/media/products/img-5689-b1f2ed.png",
+    "/media/products/img-5694-c399a9.png",
+    "/media/products/img-5682-766c92.png"
+  ],
+  "specifications": [],
+  "packaging": [],
+  "label": "",
+  "featured": false,
+  "visible": true,
+  "seoTitle": "",
+  "seoDescription": ""
+}
