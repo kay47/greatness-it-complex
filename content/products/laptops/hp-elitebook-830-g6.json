@@ -1,0 +1,47 @@
+{
+  "name": "Hp EliteBook 830 G6",
+  "slug": "hp-elitebook-830-g6",
+  "category": "laptops",
+  "productType": "Convertible",
+  "price": 4450,
+  "availability": "ask",
+  "condition": "uk-used",
+  "sku": "",
+  "versionLabel": "Capacity",
+  "versions": [
+    {
+      "name": "256GB",
+      "price": 5450,
+      "sku": "",
+      "available": true
+    }
+  ],
+  "colours": [
+    {
+      "name": "Silver",
+      "swatch": "#ebebeb",
+      "image": "/media/products/img-6577-af0fd4.png",
+      "available": true
+    }
+  ],
+  "shortDescription": "Good for studies and data processing.",
+  "description": "Hp EliteBook 830 G6 X360.\nIntel Core i5 8th Generation.\n8GB DDR4 RAM.\n256GB SSD.\n2.11GHz Processor Speed.\n8 Logical Processors.\n360° Convertible Touchscreen.\nFace ID Recognition.\nFingerprint Sensor.\nBacklit Keyboard •\nBang & Olufsen Premium Speakers\nHP Sure View Integrated Privacy Screen.\nx5 pieces available.\n",
+  "image": "/media/products/img-6583-57a28e.png",
+  "imageAlt": "",
+  "gallery": [
+    "/media/products/img-6575-21fe94.png",
+    "/media/products/img-6560-617eb7.png",
+    "/media/products/img-6571-9f3f2c.png",
+    "/media/products/img-6584-734f25.png",
+    "/media/products/img-6582-49c0c2.png",
+    "/media/products/img-6561-1bb029.png",
+    "/media/products/img-6581-05b4e8.png"
+  ],
+  "specifications": [],
+  "packaging": [],
+  "label": "FAIRLY USED",
+  "featured": false,
+  "visible": true,
+  "seoTitle": "",
+  "seoDescription": ""
+}
