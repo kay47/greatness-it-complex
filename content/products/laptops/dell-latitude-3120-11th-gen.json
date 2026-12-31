@@ -1,0 +1,49 @@
+{
+  "name": "Dell Latitude 3120 11th Gen",
+  "slug": "dell-latitude-3120-11th-gen",
+  "category": "laptops",
+  "productType": "Convertible",
+  "price": 1950,
+  "availability": "ask",
+  "condition": "uk-used",
+  "sku": "",
+  "versionLabel": "Capacity",
+  "versions": [
+    {
+      "name": "128gb",
+      "price": 1950,
+      "sku": "",
+      "available": true
+    }
+  ],
+  "colours": [
+    {
+      "name": "Gray",
+      "swatch": "#474747",
+      "image": "",
+      "available": true
+    }
+  ],
+  "shortDescription": "Good for data processing, videos and zoom meetings.",
+  "description": "Dell latitude 3120 11th Generation.\nIntel Celeron(R). \nProcessor speed of 1.1GHz(4 CPUs).\n128gb Solid State Drive(can be upgraded).\n4gb RAM/Memory.\n11 inches screen size.\nX360 Touch screen.\nBluetooth connectivity.\nBuilt-in Webcam.\nHDMI port.\nUSB-C port /Blue pin port.",
+  "image": "/media/products/img-6239-e507b5.png",
+  "imageAlt": "",
+  "gallery": [
+    "/media/products/img-6231-22a28e.png",
+    "/media/products/img-6227-042607.png",
+    "/media/products/img-6224-1dc540.png",
+    "/media/products/img-6223-b40d06.png",
+    "/media/products/img-6229-311377.png",
+    "/media/products/img-6236-42ffea.png",
+    "/media/products/img-6244-fc31cd.png",
+    "/media/products/img-6240-8450e6.png",
+    "/media/products/img-6238-ab9619.png"
+  ],
+  "specifications": [],
+  "packaging": [],
+  "label": "",
+  "featured": false,
+  "visible": true,
+  "seoTitle": "",
+  "seoDescription": ""
+}
